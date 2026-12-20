@@ -84,6 +84,14 @@ section{padding:64px 0}h2{font-size:clamp(30px,4.6vw,46px)}
 .snd.on i::after{left:11px;top:10px;width:4px;height:14px;border:0;border-left:4px solid #F0D98C;border-right:4px solid #F0D98C;box-sizing:content-box}
 .snd::before{content:"";position:absolute;left:9px;top:9px;width:34px;height:34px;border-radius:50%;border:2px solid rgba(251,248,238,.9);animation:ring 2.2s ease-out infinite;pointer-events:none}
 .snd.on::before{display:none}
+.snd{left:18px;top:18px;width:38px;height:38px;padding:0;gap:0;justify-content:center;background:rgba(15,46,34,.6);border:1.5px solid rgba(240,217,140,.75);box-shadow:0 4px 12px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .25s ease,transform .2s ease,background .2s ease}
+.snd span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.snd i{width:24px;height:24px;background:transparent}
+.snd i::after{left:8px;top:5px;border-left:10px solid #F0D98C;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.snd.on i::after{left:6px;top:5px;width:3px;height:14px;border:0;border-left:4px solid #F0D98C;border-right:4px solid #F0D98C}
+.snd::before{display:none}
+.snd:hover{background:var(--deep);transform:scale(1.08)}
+@media(hover:hover) and (pointer:fine){.snd{opacity:0}.vid:hover .snd,.snd:focus-visible{opacity:1}}
 .vt{position:absolute;left:24px;bottom:108px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .vt li{background:rgba(15,46,34,.78);border:1px solid rgba(232,217,168,.7);border-radius:14px;padding:9px 14px;font-size:12px;font-weight:700;line-height:1.2}
 .vt b{display:block;font-family:var(--disp);font-size:27px;line-height:1;color:#F0D98C;font-variant-numeric:tabular-nums}
@@ -102,13 +110,13 @@ input,select{width:100%;font:500 16px var(--body);color:var(--ink);background:va
 .err{color:#B3261E;font-size:13px;font-weight:600;margin-top:6px;min-height:16px}
 .note{font-size:12px;color:#6B756F;margin-top:10px}
 #sent{display:none;text-align:center}#sent h2{margin-bottom:8px}#sent .btn{margin-top:14px}
-@media(max-width:940px){.hero{grid-template-columns:1fr}.vid{min-height:0;aspect-ratio:16/10}.vid::after{background:linear-gradient(rgba(15,46,34,0) 55%,var(--deep) 100%)}.side{max-width:none;padding:22px 20px 44px}.vnote{right:14px;top:auto;bottom:10px}.vt{bottom:50px;left:16px;gap:7px}.vt li{padding:7px 10px;font-size:11px}.vt b{font-size:21px}.snd{left:16px;top:14px}}
+@media(max-width:940px){.hero{grid-template-columns:1fr}.vid{min-height:0;aspect-ratio:16/10}.vid::after{background:linear-gradient(rgba(15,46,34,0) 55%,var(--deep) 100%)}.side{max-width:none;padding:22px 20px 44px}.vnote{right:14px;top:auto;bottom:10px}.vt{bottom:50px;left:16px;gap:7px}.vt li{padding:7px 10px;font-size:11px}.vt b{font-size:21px}.snd{left:12px;top:12px}}
 @media(max-width:420px){.frow{grid-template-columns:1fr}}
 </style>
 <section class="hero">
 <div class="vid">
 <video id="hv" src="img/colony.mp4" poster="img/gate.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Short film of Baikunth Puram Colony, artist's impression"></video>
-<button class="snd" id="snd" type="button"><i></i><span>Play with sound</span></button>
+<button class="snd" id="snd" type="button" title="Play with sound" aria-label="Play with sound"><i></i><span>Play with sound</span></button>
 <div class="vnote">Artist's impression film</div>
 <ul class="vt"><li><b>20 min</b>Banke Bihari Ji</li><li><b>15 min</b>Radha Kund</li><li><b>1.5 km</b>NH-19</li></ul>
 </div>
@@ -883,8 +891,8 @@ function on(){upd();}addEventListener('scroll',on,{passive:true});addEventListen
 (function(){var m=document.getElementById('map');if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=m.scrollWidth*0.55-m.clientWidth/2;})();
 (function(){var tp=document.getElementById('top');function f(){tp.classList.toggle('scrolled',window.scrollY>140);}addEventListener('scroll',f,{passive:true});f();var br=tp.querySelector('a[href="#top"]');if(br)br.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});})();
 (function(){var v=document.getElementById('hv'),b=document.getElementById('snd');if(!v||!b)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still){v.removeAttribute('autoplay');v.pause();}
- b.addEventListener('click',function(){var on=b.classList.toggle('on');if(on){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;b.classList.remove('on');});b.querySelector('span').textContent='Mute';}else{v.muted=true;v.loop=true;v.controls=false;v.play();b.querySelector('span').textContent='Play with sound';}});
- v.addEventListener('ended',function(){b.classList.remove('on');v.muted=true;v.loop=true;v.controls=false;b.querySelector('span').textContent='Play with sound';v.play();});})();
+ b.addEventListener('click',function(){var on=b.classList.toggle('on');if(on){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;b.classList.remove('on');});b.querySelector('span').textContent='Mute';}else{v.muted=true;v.loop=true;v.controls=false;v.play();b.querySelector('span').textContent='Play with sound';}var t=b.querySelector('span').textContent;b.title=t;b.setAttribute('aria-label',t);});
+ v.addEventListener('ended',function(){b.classList.remove('on');v.muted=true;v.loop=true;v.controls=false;b.querySelector('span').textContent='Play with sound';b.title='Play with sound';b.setAttribute('aria-label','Play with sound');v.play();});})();
 document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.faq details[open]').forEach(function(o){if(o!==d)o.open=false;});});});
 document.querySelectorAll('.pin').forEach(function(p){p.addEventListener('click',function(){var on=p.classList.contains('on');document.querySelectorAll('.pin.on').forEach(function(q){q.classList.remove('on');});if(!on)p.classList.add('on');});});
 (function(){
