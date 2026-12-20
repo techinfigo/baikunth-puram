@@ -501,31 +501,63 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 </div></section>
 
 <style>
-.high{background:#F3EEDC}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
-.hc{position:relative;height:230px;border-radius:16px;overflow:hidden;color:var(--ivory);box-shadow:0 6px 16px rgba(10,42,32,.2)}
-.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hc::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,46,34,0) 36%,rgba(15,46,34,.9) 74%)}
-.hc::before{content:"";position:absolute;inset:6px;border:1px solid rgba(232,217,168,.75);border-radius:11px;z-index:2;pointer-events:none}
-.hc div{position:absolute;left:18px;right:16px;bottom:16px;z-index:1}
-.hc h3{color:var(--ivory);font-size:24px}.hc p{margin:6px 0 0;font-size:13px;color:#E8E2CF}
-.hc h3::after{content:"";display:block;width:34px;height:2px;background:var(--gold);margin-top:7px}
-@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.cards{grid-template-columns:1fr}.hc{height:200px}}
+.high{background:var(--deep);color:#EDE7D3;padding:76px 0 56px;overflow:hidden;position:relative}
+.hi-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hi-hd .eyebrow{color:#E8D9A8}.hi-hd h2{color:#FBF8EE;margin-top:10px}.hi-hd h2 em{font-style:italic;color:#F0D98C}
+.hi-ar{display:flex;gap:10px;flex:none}
+.hi-ar button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:#F0D98C;font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.hi-ar button:hover{background:var(--gold);color:var(--deep)}.hi-ar button:focus-visible{outline:3px solid #F0D98C;outline-offset:2px}
+.hi-st{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin-top:38px;padding:6px max(20px,calc((100vw - 1120px)/2 + 20px)) 40px;scroll-padding-left:max(20px,calc((100vw - 1120px)/2 + 20px));cursor:grab}
+.hi-st::-webkit-scrollbar{display:none}
+.hi-c{position:relative;flex:none;width:290px;height:440px;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,162,75,.5),0 24px 50px rgba(0,0,0,.4);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.hi-c:nth-child(even){margin-top:34px}
+.hi-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 5s ease;-webkit-user-drag:none;user-select:none}
+.hi-c:hover img{transform:scale(1.08)}
+.hi-c::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(15,46,34,.93))}
+.hi-c i{position:absolute;left:16px;top:16px;z-index:2;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--deep);font-style:normal;font-family:var(--disp);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;font-variant-numeric:lining-nums}
+.hi-c div{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.hi-c h3{color:#FBF8EE;font-size:27px;line-height:1.08}.hi-c p{margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#EDE7D3}
+.hi-pg{height:3px;background:rgba(251,248,238,.15);border-radius:3px;overflow:hidden}.hi-pg u{display:block;height:100%;width:100%;background:var(--gold);border-radius:3px;transform-origin:left;transform:scaleX(.2);transition:transform .35s ease}
+.high .note{color:#9fb3a6;margin-top:16px}
+.high.hipre .hi-c{opacity:0;transform:translateY(60px)}
+.hi-c:nth-child(2){transition-delay:.08s}.hi-c:nth-child(3){transition-delay:.16s}.hi-c:nth-child(4){transition-delay:.24s}.hi-c:nth-child(5){transition-delay:.32s}.hi-c:nth-child(6){transition-delay:.4s}
+@media(max-width:720px){.high{padding:54px 0 44px}.hi-ar{display:none}.hi-st{gap:14px;margin-top:26px;padding-bottom:30px}.hi-c{width:72vw;max-width:290px;height:390px}.hi-c:nth-child(even){margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.hi-c,.hi-c img,.hi-pg u{transition:none}}
 </style>
-<section class="high" id="highlights"><div class="wrap">
-<div class="eyebrow">Project highlights</div>
-<h2>Planned on paper before a single plot is sold</h2>
-<div class="cards">
-<div class="hc"><img src="img/approved.jpg" alt="Layout plan with an approved stamp, representative image"><div><h3>MVDA approved</h3><p>Layout sanctioned by the Mathura-Vrindavan Development Authority</p></div></div>
-<div class="hc"><img src="img/street.jpg" alt="Wide colony road, artist's impression"><div><h3>30-feet-wide roads</h3><p>Smooth, convenient access</p></div></div>
-<div class="hc"><img src="img/villas.jpg" alt="Colony street seen from above, artist's impression"><div><h3>Well-planned layout</h3><p>Thoughtful residential planning</p></div></div>
-<div class="hc"><img src="img/park.jpg" alt="Walking path in a park, artist's impression"><div><h3>Landscaped parks</h3><p>Green open spaces</p></div></div>
-<div class="hc"><img src="img/temple.jpg" alt="Marble temple in a garden, representative image" style="object-position:center 12%"><div><h3>Dedicated temple</h3><p>A serene space within the colony</p></div></div>
-<div class="hc"><img src="img/stp.jpg" alt="Treatment plant, representative image" style="object-position:center 25%"><div><h3>Sewage treatment plant</h3><p>Planned sewage management</p></div></div>
+<section class="high" id="highlights">
+<div class="wrap"><div class="hi-hd">
+<div><div class="eyebrow">Project highlights</div><h2>Planned on paper <em>before a single plot is sold</em></h2></div>
+<div class="hi-ar"><button type="button" id="hi-p" aria-label="Previous highlight">←</button><button type="button" id="hi-n" aria-label="Next highlight">→</button></div>
+</div></div>
+<div class="hi-st" id="hi-st" tabindex="0" aria-label="Project highlights, scroll sideways">
+<div class="hi-c"><img src="img/approved.jpg" alt="Layout plan with an approved stamp, representative image" loading="lazy" draggable="false"><i>01</i><div><h3>MVDA approved</h3><p>Layout sanctioned by the Mathura-Vrindavan Development Authority</p></div></div>
+<div class="hi-c"><img src="img/street.jpg" alt="Wide colony road, artist's impression" loading="lazy" draggable="false"><i>02</i><div><h3>30-feet-wide roads</h3><p>Smooth, convenient access</p></div></div>
+<div class="hi-c"><img src="img/villas.jpg" alt="Colony street seen from above, artist's impression" loading="lazy" draggable="false"><i>03</i><div><h3>Well-planned layout</h3><p>Thoughtful residential planning</p></div></div>
+<div class="hi-c"><img src="img/park.jpg" alt="Walking path in a park, artist's impression" loading="lazy" draggable="false"><i>04</i><div><h3>Landscaped parks</h3><p>Green open spaces</p></div></div>
+<div class="hi-c"><img src="img/temple.jpg" alt="Marble temple in a garden, representative image" loading="lazy" draggable="false" style="object-position:center 12%"><i>05</i><div><h3>Dedicated temple</h3><p>A serene space within the colony</p></div></div>
+<div class="hi-c"><img src="img/stp.jpg" alt="Treatment plant, representative image" loading="lazy" draggable="false" style="object-position:center 25%"><i>06</i><div><h3>Sewage treatment plant</h3><p>Planned sewage management</p></div></div>
 </div>
-<p class="note" style="margin-top:14px">Pictures are artist's impressions and representative images. Actual development may differ.</p>
-</div></section>
+<div class="wrap"><div class="hi-pg"><u id="hi-u"></u></div>
+<p class="note">Pictures are artist's impressions and representative images. Actual development may differ.</p></div>
+</section>
+<script>(function(){var st=document.getElementById('hi-st'),u=document.getElementById('hi-u'),sec=document.getElementById('highlights');if(!st)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,hold=false,vis=false,dir=1;
+function step(){var c=st.querySelector('.hi-c');return c?c.offsetWidth+parseFloat(getComputedStyle(st).columnGap||20):310;}
+function max(){return st.scrollWidth-st.clientWidth;}
+function pg(){var m=max();u.style.transform='scaleX('+(m>0?Math.max(.12,Math.min(1,.12+.88*st.scrollLeft/m)):1)+')';}
+function mv(d){st.scrollBy({left:d*step(),behavior:rm?'auto':'smooth'});}
+st.addEventListener('scroll',pg,{passive:true});addEventListener('resize',pg);pg();
+document.getElementById('hi-n').addEventListener('click',function(){mv(1)});document.getElementById('hi-p').addEventListener('click',function(){mv(-1)});
+['mouseenter','focusin','touchstart','pointerdown'].forEach(function(e){st.addEventListener(e,function(){hold=true},{passive:true})});
+['mouseleave','focusout'].forEach(function(e){st.addEventListener(e,function(){hold=false})});
+st.addEventListener('touchend',function(){setTimeout(function(){hold=false},6000)},{passive:true});
+var dn=false,sx=0,sl=0;st.addEventListener('mousedown',function(e){dn=true;sx=e.pageX;sl=st.scrollLeft;st.style.cursor='grabbing'});
+addEventListener('mouseup',function(){dn=false;st.style.cursor=''});st.addEventListener('mousemove',function(e){if(dn){e.preventDefault();st.scrollLeft=sl-(e.pageX-sx);}});
+if('IntersectionObserver' in window){
+ if(!rm&&sec.getBoundingClientRect().top>innerHeight*0.9)sec.classList.add('hipre');
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)sec.classList.remove('hipre');},{threshold:.3}).observe(st);
+ if(!rm)setInterval(function(){if(!vis||hold||document.hidden)return;var m=max();if(m<=4)return;if(st.scrollLeft>=m-4)dir=-1;else if(st.scrollLeft<=4)dir=1;mv(dir);},3200);
+}})();</script>
 
 <style>
 .steps ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
