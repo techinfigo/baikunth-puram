@@ -150,27 +150,155 @@ input,select{width:100%;font:500 16px var(--body);color:var(--ink);background:va
 </div></section>
 
 <style>
-.trust{padding-bottom:40px}
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.tgrid div{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;padding:18px 16px;font-size:14px}
-.tgrid h3{font-size:22px;margin-bottom:6px}.tgrid a{color:var(--green);font-weight:700}
-.plan{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;overflow-x:auto}
-.plan img{min-width:760px;width:100%}
-@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.tgrid{grid-template-columns:1fr}}
+.trust3d{padding:76px 0 64px;background:var(--deep);color:#EDE7D3;position:relative;overflow:hidden}
+.trust3d::before{content:"";position:absolute;left:50%;top:120px;width:1100px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(240,217,140,.13),transparent 65%);pointer-events:none}
+.trust3d .wrap{position:relative}
+.trust3d h2{color:#FBF8EE;margin-top:12px}.trust3d h2 em{font-style:italic;color:#F0D98C}
+.t3-eb{color:#E8D9A8}
+.t3-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.t3-sub{max-width:330px;margin:0;font-size:15px;color:#CFD6CC}
+.t3-stage{position:relative;margin-top:34px;border-radius:26px;border:1px solid rgba(201,162,75,.4);background:linear-gradient(180deg,#143A2B,#0C261C);padding:40px 0 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 60px rgba(0,0,0,.35)}
+.t3-tab{position:absolute;left:26px;top:-14px;background:var(--gold);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:2px;padding:7px 14px;border-radius:8px}
+.t3-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 18px}.t3-scroll::-webkit-scrollbar{display:none}
+#t3svg{display:block;width:100%;min-width:860px;height:auto;overflow:visible}
+#t3svg .t3p{cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.25,1.25)}
+#t3svg .t3p .t3t{fill:#F4EBD3;stroke:#C9A24B;stroke-width:.5;transition:fill .25s}
+#t3svg .t3p .t3f{fill:#B08A3A}#t3svg .t3p .t3r{fill:#8A6A1F}
+#t3svg .t3p text{font-family:var(--body);font-weight:800;font-size:7.5px;fill:#1F5B43;text-anchor:middle;pointer-events:none}
+#t3svg .t3p.com .t3t{fill:#E9C98B}#t3svg .t3p.com text{fill:#5b3d0c;font-size:7px}
+#t3svg .t3p.hov{transform:translateY(-9px)}
+#t3svg .t3p.on{transform:translateY(-24px);animation:t3bob 2.6s ease-in-out .45s infinite}
+#t3svg .t3p.on .t3t{fill:#F0D98C;stroke:#fff;stroke-width:1}#t3svg .t3p.on .t3f{fill:#C9A24B}#t3svg .t3p.on .t3r{fill:#A9832F}
+#t3svg .t3p.on text{fill:#0F2E22}
+@keyframes t3bob{0%,100%{transform:translateY(-24px)}50%{transform:translateY(-31px)}}
+#t3svg .t3s{fill:rgba(0,0,0,.45);opacity:0;transition:opacity .35s;filter:blur(3px);pointer-events:none}
+#t3svg .t3s.on{opacity:1}
+#t3svg .t3bm{pointer-events:none;opacity:0;transition:opacity .35s}#t3svg .t3bm.on{opacity:1}
+#t3svg .t3l{font-family:var(--body);font-weight:800;font-size:7px;letter-spacing:1.5px;fill:#E8D9A8;pointer-events:none}
+#t3svg .t3l.dk{fill:#9fb3a6;font-size:6.500px}
+#t3svg.t3pre .t3i{opacity:0}
+#t3svg.t3go .t3i{animation:t3in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*14ms)}
+@keyframes t3in{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+.t3-card{position:relative;z-index:2;margin:0 26px;display:flex;align-items:center;gap:30px;background:#FBF8EE;color:var(--ink);border-radius:18px;border-left:5px solid var(--gold);padding:14px 16px 14px 24px;box-shadow:0 22px 44px rgba(0,0,0,.4)}.t3-id{min-width:150px}
+.t3-k{font-size:11px;font-weight:800;letter-spacing:2.500px;color:var(--goldd)}
+.t3-n{font-family:var(--disp);font-size:34px;font-weight:700;color:var(--green);line-height:1.05;margin-top:2px}
+.t3-g{flex:1;display:grid;grid-template-columns:repeat(4,auto);gap:8px 26px;font-size:13px;justify-content:start}.t3-g:empty{display:block}.t3-g:empty::after{content:'Area, front and depth of the plot show here.';color:#7B8A80;font-size:14px}
+.t3-g small{display:block;font-size:10.500px;font-weight:800;letter-spacing:1.200px;color:#7B8A80}.t3-g b{font-size:15px;color:var(--deep)}
+.t3-btn{display:block;white-space:nowrap;text-align:center;background:var(--deep);color:#F0D98C;font-weight:800;font-size:14px;text-decoration:none;border-radius:999px;padding:13px 22px}
+.t3-leg{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 26px 0;font-size:12.500px;color:#CFD6CC}
+.t3-leg span{display:flex;align-items:center;gap:7px}.t3-leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.t3-leg .l1{background:#F4EBD3;border:1px solid var(--gold)}.t3-leg .l2{background:#E9C98B}.t3-leg .l3{background:#3F8A5C}.t3-leg .l4{background:#274d3d;border:1px dashed #9fb3a6}.t3-leg .l5{background:transparent;border:1.500px dashed var(--gold)}
+.t3-hint{display:none;padding:10px 26px 0;font-size:12.500px;font-weight:700;color:#F0D98C}
+.t3-row{display:grid;grid-template-columns:1fr 1.25fr .95fr 1.1fr;margin-top:34px;border-top:1px solid rgba(201,162,75,.45)}
+.t3-c{padding:22px 22px 0 0;margin-right:22px;border-right:1px solid rgba(201,162,75,.25)}.t3-c:last-child{border:0;margin:0;padding-right:0}
+.t3-c .t{display:flex;gap:10px;align-items:center;font-size:11.500px;font-weight:800;letter-spacing:2.500px;color:#E8D9A8;margin-bottom:9px}
+.t3-c .t svg{width:22px;height:22px;fill:none;stroke:#F0D98C;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.t3-c b{font-family:var(--disp);font-size:24px;font-weight:600;color:#FBF8EE;display:block;line-height:1.15;margin-bottom:6px}
+.t3-c p{font-size:14px;line-height:1.5;color:#CFD6CC;margin:0}.t3-c p.p2{margin-top:4px}.t3-c a{color:#F0D98C;font-weight:800;text-decoration:none}
+.t3-c a.t3-lk{display:inline-block;border-bottom:2px solid var(--gold);padding-bottom:1px;font-size:14px}
+.t3-note{font-size:12.500px;color:#9fb3a6;margin:22px 0 0}
+@media(max-width:900px){.t3-card{display:block;margin:0 18px;padding:16px 18px 18px;border-left:0;border-top:4px solid var(--gold)}.t3-g{grid-template-columns:1fr 1fr;margin:10px 0 14px}.t3-row{grid-template-columns:1fr 1fr}.t3-c{border-right:0;margin-right:0;padding:20px 14px 0 0}.t3-hint{display:block}.t3-n{font-size:30px}}
+@media(max-width:520px){.t3-row{grid-template-columns:1fr}.t3-c{border-bottom:1px solid rgba(201,162,75,.2);padding:18px 0}.t3-c:last-child{border-bottom:0}}
+@media(max-width:720px){.trust3d{padding:54px 0 46px}}
+@media(prefers-reduced-motion:reduce){#t3svg .t3p,#t3svg .t3p.on{transition:none;animation:none}#t3svg .t3i{animation:none}}
 </style>
-<section class="trust"><div class="wrap">
-<div class="eyebrow">Check before you trust</div>
-<h2>Everything you would want to verify, in one place</h2>
-<div class="tgrid">
-<div><h3>Approved layout</h3>Sanctioned by the Mathura-Vrindavan Development Authority (MVDA). See the approved plan at the site.</div>
-<div><h3>Exact address</h3>Khasra No. 331, Radhakund-Raal Road, Mauja Bati, Tehsil and District Mathura. Near Hanumant Vihar.</div>
-<div><h3>On the map</h3>Find the site yourself before you visit. <a href="https://maps.google.com/?q=27.557068,77.595779">Open in Google Maps</a></div>
-<div><h3>People you can call</h3>Samiksha Agarwal 89589 04800<br>Rajesh Agarwal 94126 71290</div>
+<section class="trust3d" id="trust">
+<div class="wrap">
+  <div class="t3-hd">
+    <div><div class="eyebrow t3-eb">CHECK BEFORE YOU TRUST</div>
+    <h2>Don't take our word. <em>Check it yourself.</em></h2></div>
+    <p class="t3-sub">This is the colony as drawn in the MVDA layout plan. Tap any plot to see its size.</p>
+  </div>
+  <div class="t3-stage">
+    <div class="t3-tab">LAYOUT · AS PER MVDA PLAN</div>
+    <div class="t3-card" id="t3card" aria-live="polite">
+      <div class="t3-id"><div class="t3-k" id="t3k">RESIDENTIAL PLOT</div>
+      <div class="t3-n" id="t3n">Tap a plot</div></div>
+      <div class="t3-g" id="t3g"></div>
+      <a class="t3-btn" id="t3a" target="_blank" rel="noopener" href="#lead">Ask price and availability</a>
+    </div>
+    <div class="t3-scroll"><svg id="t3svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D layout of Baikunth Puram Colony with 44 residential plots"></svg></div>
+    <div class="t3-leg"><span><i class="l1"></i>Residential plot (44)</span><span><i class="l2"></i>Shop plot (2)</span><span><i class="l3"></i>Park</span><span><i class="l4"></i>Internal road</span><span><i class="l5"></i>Future development</span></div>
+    <div class="t3-hint">Swipe to see the full colony →</div>
+  </div>
+  <div class="t3-row">
+    <div class="t3-c"><div class="t"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M9 13h8 M9 17h8"/></svg>APPROVED LAYOUT</div><b>Sanctioned by MVDA</b><p>Mathura-Vrindavan Development Authority. See the approved plan at the site.</p></div>
+    <div class="t3-c"><div class="t"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.200 7-12a7 7 0 0 0-14 0c0 4.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.600"/></svg>EXACT ADDRESS</div><b>Khasra No. 331</b><p>Radhakund-Raal Road, Mauja Bati, Tehsil and District Mathura. Near Hanumant Vihar.</p></div>
+    <div class="t3-c"><div class="t"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>ON THE MAP</div><b>Find it before you visit</b><a class="t3-lk" href="https://maps.google.com/?q=27.557068,77.595779" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    <div class="t3-c"><div class="t"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>PEOPLE YOU CAN CALL</div><b>Samiksha Agarwal</b><p><a href="tel:+918958904800">89589 04800</a></p><p class="p2">Rajesh Agarwal · <a href="tel:+919412671290">94126 71290</a></p></div>
+  </div>
+  <p class="t3-note">Drawn from the MVDA layout plan, not to exact scale. Plot sizes are as listed in the plan and are confirmed on the approved map during your visit.</p>
 </div>
-<div class="plan"><img src="img/mvda_plan.jpg" alt="Layout drawing of the colony from the MVDA plan, showing the central road and plots on both sides"></div>
-<p class="note">Layout drawing from the MVDA plan. Plot sizes and numbers are confirmed on the approved map during your visit.</p>
-</div></section>
+</section>
+<script>
+(function(){
+var svg=document.getElementById('t3svg');if(!svg)return;
+var NS='http://www.w3.org/2000/svg',WA='918958904800';
+// Sizes from the MVDA layout plan (plot area table). x = along the colony (m), d = depth (m).
+var top=[['15',8.3,116.54,'7.94']];for(var i=16;i<=44;i++)top.push([''+i,7.31,102.34,'7.31']);
+var bot=[['14',10.32,104.47,10.44,9.83,'10.32'],['12A',10.32,110.80,11.04,10.44,'10.32'],['12',10.32,117.04,11.65,11.04,'10.32'],['11',8.92,106.25,12.17,11.65,'8.92'],['10',8.17,101.43,12.65,12.17,'8.17'],['9',8.17,105.34,13.12,12.65,'8.17'],['8',8.17,109.02,13.56,13.12,'8.17'],['7',8.17,112.60,13.99,13.56,'8.17'],['6',8.17,116.18,14.43,13.99,'8.17'],['5',8.17,119.76,14.87,14.43,'8.17'],['4',8.17,123.36,15.31,14.87,'8.17'],['3',8.17,127.00,15.76,15.31,'8.17'],['2',8.17,130.65,16.21,15.76,'8.17'],['1',8.17,134.30,16.65,16.21,'8.17'],['C1',6.61,111.20,17.01,16.65,'6.61'],['C2',6.75,116.14,17.38,17.01,'6.75']];
+var A=9*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A),YS=2.15,SQ=.56,K=4,H=5,RD0=14,RD1=23,XB=95.06,XE=228.4;
+function P(x,y,z){var Y=y*YS;return[(x*ca-Y*sa)*K,((x*sa+Y*ca)*SQ)*K-(z||0)];}
+function pts(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');}
+function el(n,at,par){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e;}
+function poly(c,cls,par,z){return el('polygon',{points:pts(c.map(function(q){return P(q[0],q[1],z||0)})),'class':cls},par);}
+var defs=el('defs',{});defs.innerHTML='<linearGradient id="t3b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F0D98C" stop-opacity=".55"/><stop offset="1" stop-color="#F0D98C" stop-opacity="0"/></linearGradient><pattern id="t3h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#C9A24B" stroke-width="1" opacity=".45"/></pattern>';
+// ground slab
+var G=[[-3,-3],[262,-3],[270,45],[-3,34]];
+el('polygon',{points:pts(G.map(function(q){return P(q[0],q[1],-7)})),fill:'#07170f',opacity:.7,filter:'blur(6px)',transform:'translate(0,10)'});
+poly(G,'',svg).setAttribute('fill','#1B4735');
+el('polygon',{points:pts([P(-3,34,0),P(270,45,0),P(270,45,-7),P(-3,34,-7)]),fill:'#0d2a1e'});
+el('polygon',{points:pts([P(262,-3,0),P(270,45,0),P(270,45,-7),P(262,-3,-7)]),fill:'#0a2218'});
+// internal road
+poly([[0,RD0],[XE+22,RD0],[XE+24,RD1],[0,RD1]],'',svg).setAttribute('fill','#274d3d');
+var a=P(4,18.5),b=P(XE+20,18.5);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#9fb3a6','stroke-width':.8,'stroke-dasharray':'5 5',opacity:.7});
+// main road
+poly([[251,-3],[262,-3],[270,45],[259,45]],'',svg).setAttribute('fill','#33594a');
+var m1=P(256.5,-2),m2=P(264.5,44);el('line',{x1:m1[0],y1:m1[1],x2:m2[0],y2:m2[1],stroke:'#F0D98C','stroke-width':.9,'stroke-dasharray':'6 5',opacity:.8});
+// park
+var pk=[[0,RD1],[XB,RD1],[XB,RD1+9.83],[0,RD1+4.6]];poly(pk,'',svg).setAttribute('fill','#3F8A5C');
+for(var t=0;t<17;t++){var tx=4+t*5.4,ty=RD1+2.2+(t%3)*1.25;if(tx>52&&tx<62)continue;var c=P(tx,ty,0);el('ellipse',{cx:c[0],cy:c[1]+1,rx:3.4,ry:1.5,fill:'rgba(0,0,0,.25)'});el('circle',{cx:c[0],cy:c[1]-4,r:3.6,fill:t%2?'#2F7A4C':'#58A873'});el('circle',{cx:c[0]-1,cy:c[1]-5.2,r:1.6,fill:'#7CC492',opacity:.7});}
+// future development
+[[[228.4,0],[249,0],[251.3,14],[228.4,14]],[[XE+.2,RD1],[253,RD1],[256.2,RD1+18],[XE+.2,RD1+17.4]]].forEach(function(f){var e=poly(f,'',svg);e.setAttribute('fill','url(#t3h)');e.setAttribute('stroke','#C9A24B');e.setAttribute('stroke-dasharray','4 3');e.setAttribute('stroke-width','.8');});
+function lab(x,y,s,cls,rot){var p=P(x,y,0);var e=el('text',{x:p[0],y:p[1],'class':'t3l '+(cls||''),'text-anchor':'middle'});if(rot!=null)e.setAttribute('transform','rotate('+rot+' '+p[0]+' '+p[1]+')');e.textContent=s;return e;}
+var rs=Math.atan2(sa*SQ,ca)*180/Math.PI;
+lab(60,19.3,'9 M WIDE ROAD','dk',rs);lab(170,19.3,'9 M WIDE ROAD','dk',rs);lab(40,27,'PARK','',rs);lab(239.5,8,'FUTURE','dk',rs);lab(242,32.5,'FUTURE','dk',rs);
+var rm=Math.atan2((8*sa+46*YS*ca)*SQ,(8*ca-46*YS*sa))*180/Math.PI;lab(261,22,'RADHAKUND-RAAL ROAD','',rm);
+// plots
+var shL=el('g',{}),plL=el('g',{}),beam=el('polygon',{'class':'t3bm',fill:'url(#t3b)'}),list=[],n=0;
+function add(nm,x0,x1,y0,yr,yl,area,front,dep,com){
+  var c=[[x0+.25,y0+.25],[x1-.25,y0+.25],[x1-.25,yr-.25],[x0+.25,yl-.25]];
+  var sh=poly(c,'t3s',shL);
+  var g=el('g',{'class':'t3p'+(com?' com':''),tabindex:0,role:'button','aria-label':(com?'Shop plot ':'Plot ')+nm+', '+area+' square metres'},plL);
+  var w=el('g',{'class':'t3i',style:'--i:'+(n++)},g);
+  el('polygon',{points:pts([P(c[3][0],c[3][1],H),P(c[2][0],c[2][1],H),P(c[2][0],c[2][1],0),P(c[3][0],c[3][1],0)]),'class':'t3f'},w);
+  el('polygon',{points:pts([P(c[1][0],c[1][1],H),P(c[2][0],c[2][1],H),P(c[2][0],c[2][1],0),P(c[1][0],c[1][1],0)]),'class':'t3r'},w);
+  poly(c,'t3t',w,H);
+  var m=P((x0+x1)/2,(y0+(yr+yl)/2)/2,H);var tx=el('text',{x:m[0],y:m[1]+2.6},w);tx.textContent=nm;
+  var o={nm:nm,g:g,sh:sh,c:c,area:area,front:front,dep:dep,com:com};list.push(o);
+  g.addEventListener('mouseenter',function(){if(!g.classList.contains('on'))g.classList.add('hov')});
+  g.addEventListener('mouseleave',function(){g.classList.remove('hov')});
+  g.addEventListener('click',function(){sel(o)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(o)}});
+}
+var x=0;top.forEach(function(p){add(p[0],x,x+p[1],0,RD0,RD0,p[2],p[3],p[0]==='15'?'14.00':'14.00');x+=p[1];});
+x=XB;bot.forEach(function(p){add(p[0],x,x+p[1],RD1,RD1+p[3],RD1+p[4],p[2],p[5],p[4].toFixed(2)+' to '+p[3].toFixed(2),p[0].charAt(0)==='C');x+=p[1];});
+var bb=svg.getBBox();svg.setAttribute('viewBox',(bb.x-8)+' '+(bb.y-40)+' '+(bb.width+16)+' '+(bb.height+46));
+var cur=null,K_=document.getElementById('t3k'),N_=document.getElementById('t3n'),G_=document.getElementById('t3g'),A_=document.getElementById('t3a');
+function sel(o){
+  if(cur){cur.g.classList.remove('on');cur.sh.classList.remove('on');}
+  cur=o;o.g.classList.remove('hov');o.g.classList.add('on');o.sh.classList.add('on');plL.appendChild(o.g);
+  var c=o.c,L=40;beam.setAttribute('points',pts([P(c[3][0],c[3][1],0),P(c[2][0],c[2][1],0),P(c[2][0],c[2][1],L),P(c[3][0],c[3][1],L)]));beam.classList.add('on');
+  var gaj=Math.round(o.area*1.19599);
+  K_.textContent=o.com?'SHOP PLOT':'RESIDENTIAL PLOT';N_.textContent=(o.com?'Shop ':'Plot ')+o.nm;
+  G_.innerHTML='<div><small>AREA</small><b>'+o.area.toFixed(2)+' sq m</b></div><div><small>ABOUT</small><b>'+gaj+' gaj</b></div><div><small>FRONT</small><b>'+o.front+' m</b></div><div><small>DEPTH</small><b>'+o.dep+' m</b></div>';
+  A_.textContent='Ask price for '+(o.com?'Shop ':'Plot ')+o.nm;
+  A_.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Namaste, I am interested in '+(o.com?'Shop plot ':'Plot ')+o.nm+' ('+o.area.toFixed(2)+' sq m) at Baikunth Puram Colony. Please share the price and availability.');
+}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&svg.getBoundingClientRect().top>innerHeight*0.9){svg.classList.add('t3pre');new IntersectionObserver(function(es,ob){if(es[0].isIntersecting){svg.classList.remove('t3pre');svg.classList.add('t3go');ob.disconnect();}},{threshold:.2}).observe(svg);}
+window.__t3sel=function(nm){list.forEach(function(o){if(o.nm===nm)sel(o)})};
+})();
+</script>
 
 <style>
 .offers{background:#F3EEDC}
