@@ -471,7 +471,7 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 <style>
 .place{background:#FBF8EE;overflow:hidden}
 .lr-hd h2{margin-top:10px;max-width:640px}.lr-hd h2 em{font-style:italic;color:var(--goldd)}
-.lr{display:grid;grid-template-columns:372px minmax(0,1fr);gap:34px;margin-top:30px;align-items:center}
+.lr{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;margin-top:30px;align-items:stretch}
 .lr-cd{position:relative;background:var(--deep);color:#EDE7D3;border-radius:20px;padding:18px 20px;min-height:118px;overflow:hidden;box-shadow:0 16px 34px rgba(10,42,32,.25)}
 .lr-cd img{position:absolute;right:0;top:0;width:42%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);transition:opacity .4s}
 .lr-cd img[hidden]{display:block;opacity:0}
@@ -480,8 +480,8 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 .lr-cd b i{font-style:normal;font-family:var(--body);font-size:15px;font-weight:800;letter-spacing:1px;margin-left:6px}
 .lr-cd span{position:relative;font-weight:700;font-size:15.5px;color:#FBF8EE;display:block;max-width:62%}
 .lr-ls{list-style:none;margin:12px 0 0;padding:0}
-.lr-ls button{width:100%;display:flex;align-items:center;gap:14px;padding:7px 14px;border:0;background:transparent;border-radius:12px;font:700 14.5px var(--body);color:var(--ink);cursor:pointer;text-align:left;transition:background .25s,color .25s,transform .25s}
-.lr-ls button b{font-family:var(--disp);font-size:27px;font-weight:700;color:var(--green);width:66px;line-height:1;font-variant-numeric:lining-nums;flex:none}
+.lr-ls button{width:100%;display:flex;align-items:center;gap:14px;padding:9px 14px;border:0;background:transparent;border-radius:12px;font:700 14.5px var(--body);color:var(--ink);cursor:pointer;text-align:left;transition:background .25s,color .25s,transform .25s}
+.lr-ls button b{font-family:var(--disp);font-size:28px;font-weight:700;color:var(--green);width:66px;line-height:1;font-variant-numeric:lining-nums;flex:none}
 .lr-ls button b i{font-style:normal;font-family:var(--body);font-size:10.5px;font-weight:800;margin-left:4px;color:#7B8A80}
 .lr-ls button span{flex:1}.lr-ls button u{text-decoration:none;color:var(--gold);font-size:17px}
 .lr-ls button:hover{background:#EFE7CF}
@@ -489,36 +489,30 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 .lr-ls button.on b{color:#F0D98C}.lr-ls button.on b i{color:#E8D9A8}.lr-ls button.on u{color:#F0D98C}
 .lr-ls button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .lr-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lr-ch span{border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}.lr-ch b{color:var(--green)}
-.lr-st{position:relative;aspect-ratio:760/620;width:100%;max-width:760px;margin:0 auto}
-.lr-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lr-rg{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-dasharray:4 5}
-.lr-rl{font-family:var(--body);font-size:10.5px;font-weight:800;letter-spacing:2px;fill:var(--goldd);text-anchor:middle}
-.lr-rb{fill:#FBF8EE}
-.lr-pu{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;transform-origin:380px 310px;animation:lrpu 4.2s ease-out infinite}
-.lr-pu.b{animation-delay:2.1s}
-@keyframes lrpu{0%{transform:scale(.28);opacity:.55}100%{transform:scale(1);opacity:0}}
-.lr-rd{fill:none;stroke-linecap:round}
-.lr-rd.a{stroke:#b9c79b;stroke-width:17}.lr-rd.b{stroke:#39463f;stroke-width:11}.lr-rd.c{stroke:#F0D98C;stroke-width:1.6;stroke-dasharray:7 7}
-.lr-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);width:11.5%;aspect-ratio:84/104;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 0 0 5px #FBF8EE,0 0 0 7px var(--gold),0 0 50px rgba(201,162,75,.8);z-index:3}
-.lr-c img{width:100%;height:100%;object-fit:cover}
-.lr-cl{position:absolute;left:50%;top:60.5%;transform:translateX(-50%);font-family:var(--disp);font-size:19px;font-weight:700;color:var(--green);background:#FBF8EE;padding:0 8px;z-index:3;white-space:nowrap;border-radius:8px}
-.lr-p{position:absolute;transform:translate(-50%,-50%);text-align:center;width:124px;z-index:2;background:none;border:0;padding:0;cursor:pointer;font-family:var(--body);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .4s ease}
-.lr-p img,.lr-p u{width:56px;height:56px;border-radius:50%;margin:0 auto;display:block;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 10px 20px rgba(10,42,32,.25);transition:box-shadow .3s}
-.lr-p u{width:16px;height:16px;background:var(--green);box-shadow:0 0 0 4px rgba(31,91,67,.2)}
+.lr-mw{position:relative;z-index:0;isolation:isolate;min-height:560px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1.5px var(--gold),0 24px 50px rgba(10,42,32,.2);background:#EEEEE8}
+#lr-map{position:absolute;inset:0;background:#EEEEE8;font-family:var(--body)}
+#lr-map .leaflet-tile-pane{filter:saturate(.72) sepia(.12) brightness(1.02)}
+.lr-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:14px;color:#5d6a62;z-index:0}
+.lr-all{position:absolute;right:12px;top:12px;z-index:500;background:#FBF8EE;border:1.5px solid var(--gold);color:var(--green);font:800 12.5px var(--body);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 6px 14px rgba(10,42,32,.2)}
+.lr-mk{background:none;border:0}
+.lr-p{position:absolute;left:0;top:0;transform:translate(-50%,-50%);text-align:center;width:124px;font-family:var(--body);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.lr-p img,.lr-p u{width:50px;height:50px;border-radius:50%;margin:0 auto;display:block;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 8px 18px rgba(10,42,32,.35)}
+.lr-p u{width:18px;height:18px;background:var(--green);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold),0 6px 14px rgba(10,42,32,.35)}
 .lr-p b{display:inline-block;background:var(--green);color:#F0D98C;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;margin-top:-9px;position:relative;white-space:nowrap}
-.lr-p.sm b{margin-top:5px}
-.lr-p span{display:block;font-size:11.5px;font-weight:700;line-height:1.15;margin-top:3px;color:var(--ink)}
-.lr-p.nl span{display:none}.lr-p.nl.on span{display:inline-block;background:#FBF8EE;border-radius:6px;padding:1px 5px}
-.lr-p.on{transform:translate(-50%,-50%) scale(1.16);z-index:4}
-.lr-p.on img{box-shadow:0 0 0 3px #fff,0 0 0 5px #F0D98C,0 0 30px rgba(201,162,75,.95)}
-.lr-p.on u{background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,75,.35),0 0 22px rgba(201,162,75,.9)}
-.lr-p.on b{background:var(--gold);color:var(--deep)}
-.lr-p:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
-.lr.lrpre .lr-p{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.lr-p.sm b{margin-top:7px}
+.lr-p span{display:none;width:max-content;max-width:124px;margin:3px auto 0;font-size:11.5px;font-weight:800;line-height:1.15;color:var(--deep);background:rgba(251,248,238,.95);border-radius:6px;padding:2px 6px}.lr-p.on span,.lr-p:hover span{display:block}
+.lr-p.on{transform:translate(-50%,-50%) scale(1.18)}
+.lr-p.on img{box-shadow:0 0 0 3px #fff,0 0 0 5px #F0D98C,0 0 26px rgba(201,162,75,1)}
+.lr-p.on u{background:var(--gold)}.lr-p.on b{background:var(--gold);color:var(--deep)}
+.lr-home{position:absolute;left:0;top:0;transform:translate(-50%,-88%);text-align:center;width:150px;pointer-events:none}
+.lr-home i{display:block;width:58px;height:72px;margin:0 auto;border-radius:29px 29px 6px 6px;overflow:hidden;box-shadow:0 0 0 4px #FBF8EE,0 0 0 6px var(--gold),0 0 34px rgba(201,162,75,.95)}
+.lr-home i img{width:100%;height:100%;object-fit:cover}
+.lr-home b{display:inline-block;margin-top:8px;font-family:var(--disp);font-size:17px;font-weight:700;color:#FBF8EE;background:var(--deep);border-radius:8px;padding:2px 9px;white-space:nowrap}
+.lr-home::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid #fff;margin:4px auto 0;box-shadow:0 0 0 6px rgba(201,162,75,.35)}
 .lr-ft{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
-@media(max-width:940px){.lr{grid-template-columns:1fr;gap:18px}.lr-st{order:-1}.lr-ls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.lr-ls button{padding:6px 8px;gap:8px;font-size:13px}.lr-ls button b{width:50px;font-size:23px}.lr-ls button u{display:none}.lr-ls button.on{transform:none}}
-@media(max-width:620px){.lr-p{width:84px}.lr-p img{width:38px;height:38px}.lr-p u{width:12px;height:12px}.lr-p b{font-size:9.5px;padding:2px 6px;margin-top:-7px}.lr-p.sm b{margin-top:3px}.lr-p span{display:none;font-size:10.5px;background:#FBF8EE;border-radius:6px;padding:1px 4px}.lr-p.on span{display:inline-block}.lr-cl{font-size:13px;top:62%}.lr-rl{font-size:13px}.lr-c{box-shadow:0 0 0 3px #FBF8EE,0 0 0 4.5px var(--gold),0 0 30px rgba(201,162,75,.8)}.lr-ls{grid-template-columns:1fr}.lr-cd b{font-size:46px}}
-@media(prefers-reduced-motion:reduce){.lr-pu{animation:none}.lr-p,.lr-ls button{transition:none}}
+@media(max-width:940px){.lr{grid-template-columns:1fr;gap:18px}.lr-mw{order:-1;min-height:400px}.lr-ls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.lr-ls button{padding:7px 8px;gap:8px;font-size:13px}.lr-ls button b{width:50px;font-size:23px}.lr-ls button u{display:none}.lr-ls button.on{transform:none}}
+@media(max-width:620px){.lr-mw{min-height:360px;border-radius:20px}.lr-ls{grid-template-columns:1fr}.lr-cd b{font-size:46px}.lr-p{width:100px}.lr-p img{width:40px;height:40px}.lr-home i{width:46px;height:58px}.lr-home b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.lr-p,.lr-ls button{transition:none}}
 </style>
 <section class="place" id="location"><div class="wrap">
 <div class="lr-hd"><div class="eyebrow">Location</div>
@@ -527,44 +521,53 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 <div class="lr-side">
 <div class="lr-cd" aria-live="polite"><img id="lr-im" src="img/loc_banke.jpg" alt=""><small>FROM THE COLONY GATE</small><b><span id="lr-t" style="display:inline;max-width:none;font:inherit;color:inherit">20</span><i>MIN</i></b><span id="lr-n">Banke Bihari Mandir</span></div>
 <ul class="lr-ls" id="lr-ls"></ul>
-<div class="lr-ch"><span><b>1.5 km</b> to NH-19</span><span><b>90 min</b> to Jewar International Airport</span></div>
+<div class="lr-ch"><span><b>1 min</b> Maghere Wale Hanuman Ji</span><span><b>10 min</b> Char Dham Mandir</span><span><b>1.5 km</b> to NH-19</span><span><b>90 min</b> Jewar International Airport</span></div>
 </div>
-<div class="lr-st" id="lr-st">
-<svg viewBox="0 0 760 620" aria-hidden="true"><g id="lr-rings"></g><ellipse class="lr-pu" cx="380" cy="310" rx="332" ry="259"/><ellipse class="lr-pu b" cx="380" cy="310" rx="332" ry="259"/><path class="lr-rd a" id="lr-ra"/><path class="lr-rd b" id="lr-rb"/><path class="lr-rd c" id="lr-rc"/></svg>
-<div class="lr-c"><img src="img/gate.jpg" alt="Baikunth Puram gate, artist's impression"></div><div class="lr-cl">Baikunth Puram</div>
+<div class="lr-mw"><div class="lr-msg" id="lr-msg">Loading the map…</div><div id="lr-map" role="application" aria-label="Map of Baikunth Puram Colony and nearby holy places"></div><button type="button" class="lr-all" id="lr-all" hidden>Show all places</button></div>
 </div>
-</div>
-<p class="note" style="margin-top:18px">Illustrative diagram, not a map to scale. Approximate travel times and distances, as shared by the developer. Pictures are representative images.</p>
+<p class="note" style="margin-top:18px">Map data © OpenStreetMap contributors. Routes are indicative. Approximate travel times and distances, as shared by the developer. Pictures are representative images.</p>
 <div class="lr-ft"><a class="btn btn-gold" href="#visit">Book a free site visit →</a><a class="btn btn-line" href="https://maps.google.com/?q=27.557068,77.595779" target="_blank" rel="noopener">Open the site in Google Maps</a></div>
 </div></section>
-<script>(function(){var st=document.getElementById('lr-st'),ls=document.getElementById('lr-ls'),box=document.getElementById('lr');if(!st||!ls)return;
-var NS='http://www.w3.org/2000/svg',CX=380,CY=310,K=.78,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function R(m){return 96+m*5.9;}
-// name, minutes, direction on the diagram (degrees), picture
-var D=[['Maghere Wale Hanuman Ji',1,300,'',1,'Hanuman Ji','nl'],['Char Dham Mandir',10,244,'',-1],['Radha Kund',15,192,'loc_radhakund',1],['Chandrodaya Mandir',15,8,'',1],['Banke Bihari Mandir',20,-38,'loc_banke',-1],['Govardhan',20,135,'loc_govardhan',-1],['Prem Mandir',25,28,'',1],['Shri Krishna Janmasthan',30,58,'',1],['Barsana',40,205,'loc_barsana',1]];
-var rg=document.getElementById('lr-rings');
-[10,20,30,40].forEach(function(m){var e=document.createElementNS(NS,'ellipse');e.setAttribute('class','lr-rg');e.setAttribute('cx',CX);e.setAttribute('cy',CY);e.setAttribute('rx',R(m));e.setAttribute('ry',R(m)*K);rg.appendChild(e);
- var y=CY-R(m)*K,b=document.createElementNS(NS,'rect');b.setAttribute('class','lr-rb');b.setAttribute('x',CX-30);b.setAttribute('y',y-8);b.setAttribute('width',60);b.setAttribute('height',16);rg.appendChild(b);
- var t=document.createElementNS(NS,'text');t.setAttribute('class','lr-rl');t.setAttribute('x',CX);t.setAttribute('y',y+4);t.textContent=m+' MIN';rg.appendChild(t);});
-var pins=[],rows=[],cur=-1,ra=document.getElementById('lr-ra'),rb=document.getElementById('lr-rb'),rc=document.getElementById('lr-rc'),im=document.getElementById('lr-im'),tt=document.getElementById('lr-t'),nn=document.getElementById('lr-n'),touched=false;
-D.forEach(function(d,i){var r=Math.max(118,R(d[1])),a=d[2]*Math.PI/180,x=CX+r*Math.cos(a),y=CY+r*K*Math.sin(a);d.x=x;d.y=y;
- var p=document.createElement('button');p.type='button';p.className='lr-p'+(d[3]?'':' sm')+(d[6]?' nl':'');p.style.left=(x/7.6)+'%';p.style.top=(y/6.2)+'%';p.style.transitionDelay=(i*70)+'ms';p.setAttribute('aria-label',d[0]+', '+d[1]+' minutes');
- p.innerHTML=(d[3]?'<img src="img/'+d[3]+'.jpg" alt="" loading="lazy">':'<u></u>')+'<b>'+d[1]+' min</b><span>'+(d[5]||d[0])+'</span>';
- p.addEventListener('click',function(){touched=true;sel(i)});st.appendChild(p);pins.push(p);
- var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+d[1]+'<i>min</i></b><span>'+d[0]+'</span><u>→</u>';b.addEventListener('click',function(){touched=true;sel(i)});li.appendChild(b);ls.appendChild(li);rows.push(b);});
-function sel(i){if(i===cur)return;cur=i;var d=D[i];
- pins.forEach(function(p,k){p.classList.toggle('on',k===i);p.style.transitionDelay='0ms'});rows.forEach(function(b,k){b.classList.toggle('on',k===i)});
- var dx=d.x-CX,dy=d.y-CY,L=Math.sqrt(dx*dx+dy*dy),nx=-dy/L,ny=dx/L,s=d[4]*L*.2,sx=CX+dx/L*46,sy=CY+dy/L*46,ex=d.x-dx/L*(d[3]?34:14),ey=d.y-dy/L*(d[3]?34:14),
- path='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+((sx+ex)/2+nx*s).toFixed(1)+' '+((sy+ey)/2+ny*s).toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
- [ra,rb,rc].forEach(function(e){e.setAttribute('d',path)});
- var len=rb.getTotalLength();[ra,rb].forEach(function(e){e.style.transition='none';e.style.strokeDasharray=len;e.style.strokeDashoffset=rm?0:len;});rc.style.transition='none';rc.style.opacity=rm?1:0;
- if(!rm){void rb.getBoundingClientRect();[ra,rb].forEach(function(e){e.style.transition='stroke-dashoffset .8s ease-out';e.style.strokeDashoffset=0;});rc.style.transition='opacity .4s ease .7s';rc.style.opacity=1;}
- tt.textContent=d[1];nn.textContent=d[0];if(d[3]){im.src='img/'+d[3]+'.jpg';im.hidden=false;}else im.hidden=true;}
-sel(4);
-if('IntersectionObserver' in window&&!rm){var seen=false;
- if(st.getBoundingClientRect().top>innerHeight*.9)box.classList.add('lrpre');
- new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)box.classList.remove('lrpre');},{threshold:.25}).observe(st);
- var order=[4,2,8,6,5,3,7,1,0],k=0;setInterval(function(){if(touched||!seen||document.hidden)return;k=(k+1)%order.length;sel(order[k]);},3200);}
+<script>(function(){var ls=document.getElementById('lr-ls'),mw=document.getElementById('lr-map'),msg=document.getElementById('lr-msg'),allB=document.getElementById('lr-all');if(!ls||!mw)return;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,HOME=[27.557068,77.595779],
+E=[[27.55749,77.59564],[27.55876,77.61062],[27.55878,77.61578],[27.5578,77.62048],[27.55973,77.62423],[27.56159,77.62595]],
+EV=E.concat([[27.56081,77.62761],[27.56266,77.63228],[27.5639,77.63776]]),
+W=[[27.55749,77.59564],[27.55668,77.588],[27.5551,77.58283],[27.55492,77.57673],[27.55619,77.56861],[27.55578,77.56355],[27.55481,77.56104],[27.55482,77.55545],[27.55111,77.54863],[27.54509,77.53988],[27.54212,77.53347],[27.5303,77.51941],[27.52463,77.50664],[27.52042,77.50164],[27.51862,77.49789],[27.5178,77.49345],[27.52069,77.48837]],
+// name, minutes (as shared by the developer), position, picture, road route from the colony (OpenStreetMap)
+D=[['Radha Kund',15,[27.52519,77.49135],'loc_radhakund',W.concat([[27.52351,77.49094],[27.5257,77.49088],[27.52531,77.4917]])],
+['Chandrodaya Mandir',15,[27.57257,77.6439],'',EV.concat([[27.56698,77.64518],[27.56728,77.64656],[27.56807,77.64636],[27.56878,77.64519],[27.56965,77.64488],[27.57031,77.6437],[27.57253,77.64507],[27.57337,77.64499],[27.57343,77.64396]])],
+['Banke Bihari Mandir',20,[27.57978,77.69058],'loc_banke',EV.concat([[27.56712,77.64562],[27.56957,77.65873],[27.56988,77.66507],[27.57066,77.6675],[27.57155,77.67625],[27.57554,77.67521],[27.577,77.67561],[27.57693,77.68136],[27.57813,77.68406],[27.58104,77.68802],[27.57994,77.69067]])],
+['Govardhan',20,[27.49735,77.46119],'loc_govardhan',W.concat([[27.51186,77.47921],[27.50814,77.47675],[27.50509,77.47193],[27.49849,77.46617],[27.49714,77.46568],[27.49782,77.46398],[27.49736,77.46117]])],
+['Prem Mandir',25,[27.57209,77.67204],'',EV.concat([[27.56712,77.64562],[27.56867,77.65549],[27.5698,77.66034],[27.56988,77.66507],[27.57066,77.6675],[27.57114,77.67384],[27.57293,77.67347],[27.57191,77.67303]])],
+['Shri Krishna Janmasthan',30,[27.50476,77.6697],'',E.concat([[27.5583,77.63057],[27.5437,77.64357],[27.53519,77.65434],[27.53025,77.6593],[27.5279,77.65974],[27.51099,77.65357],[27.50877,77.65345],[27.50857,77.65586],[27.50574,77.66597],[27.50442,77.66824],[27.50357,77.66805],[27.50347,77.66974],[27.50396,77.66964]])],
+['Barsana',40,[27.64814,77.37647],'loc_barsana',W.concat([[27.51942,77.48705],[27.52287,77.48332],[27.52369,77.47565],[27.5219,77.46386],[27.51345,77.45865],[27.51848,77.45768],[27.52433,77.45337],[27.53308,77.44451],[27.54162,77.43983],[27.55918,77.42395],[27.56686,77.41978],[27.57636,77.41878],[27.58609,77.41145],[27.59649,77.41076],[27.61456,77.40165],[27.64606,77.38122],[27.64776,77.37652]])]];
+var rows=[],cur=2,im=document.getElementById('lr-im'),tt=document.getElementById('lr-t'),nn=document.getElementById('lr-n'),map=null,L_=null,mk=[],rt=[];
+D.forEach(function(d,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+d[1]+'<i>min</i></b><span>'+d[0]+'</span><u>→</u>';b.addEventListener('click',function(){sel(i,true)});li.appendChild(b);ls.appendChild(li);rows.push(b);});
+function card(i){var d=D[i];rows.forEach(function(b,k){b.classList.toggle('on',k===i)});tt.textContent=d[1];nn.textContent=d[0];if(d[3]){im.src='img/'+d[3]+'.jpg';im.hidden=false;}else im.hidden=true;}
+function road(i){rt.forEach(function(l){map.removeLayer(l)});rt=[];var g=D[i][4].concat([D[i][2]]);
+ var a=L_.polyline(g,{color:'#FBF8EE',weight:11,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(map),
+ b=L_.polyline(g,{color:'#1F5B43',weight:6.5,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(map),
+ c=L_.polyline(g,{color:'#F0D98C',weight:1.6,opacity:rm?1:0,dashArray:'7 8',interactive:false}).addTo(map);rt=[a,b,c];
+ if(rm)return;[a,b].forEach(function(l){var e=l.getElement();if(!e||!e.getTotalLength)return;var n=e.getTotalLength();e.style.transition='none';e.style.strokeDasharray=n;e.style.strokeDashoffset=n;void e.getBoundingClientRect();e.style.transition='stroke-dashoffset 1s ease-out';e.style.strokeDashoffset=0;setTimeout(function(){e.style.transition='none';e.style.strokeDasharray='';e.style.strokeDashoffset='';},1100);});
+ setTimeout(function(){var e=c.getElement();if(e){e.style.transition='opacity .4s ease';}c.setStyle({opacity:1});},900);}
+function sel(i,zoom){cur=i;card(i);if(!map)return;mk.forEach(function(m,k){var e=m.getElement();if(e&&e.firstChild)e.firstChild.classList.toggle('on',k===i);m.setZIndexOffset(k===i?900:0);});
+ var bd=L_.latLngBounds(D[i][4].concat([D[i][2],HOME]));
+ if(zoom){allB.hidden=false;var o={padding:[70,70],maxZoom:14};if(rm)map.fitBounds(bd,o);else map.flyToBounds(bd,Object.assign({duration:.9},o));setTimeout(function(){road(i)},rm?0:950);}else road(i);}
+function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var o={padding:[46,46]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;}
+function init(){L_=window.L;if(!L_||map)return;msg.style.display='none';var touch=L_.Browser.mobile;
+ map=L_.map(mw,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:true,attributionControl:true,zoomSnap:.25,minZoom:9,maxZoom:16});map.attributionControl.setPrefix(false);
+ var tl=L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+ tl.on('tileerror',function(){msg.style.display='flex';msg.textContent='The map could not load here. Use the Google Maps button below to see the location.';});
+ all(false);
+ D.forEach(function(d,i){var h='<div class="lr-p'+(d[3]?'':' sm')+'">'+(d[3]?'<img src="img/'+d[3]+'.jpg" alt="">':'<u></u>')+'<b>'+d[1]+' min</b><span>'+d[0]+'</span></div>';
+  var m=L_.marker(d[2],{icon:L_.divIcon({className:'lr-mk',html:h,iconSize:[0,0]}),keyboard:false,title:d[0]+', '+d[1]+' min'}).addTo(map);m.on('click',function(){sel(i,true)});mk.push(m);});
+ L_.marker(HOME,{icon:L_.divIcon({className:'lr-mk',html:'<div class="lr-home"><i><img src="img/gate.jpg" alt=""></i><b>Baikunth Puram</b></div>',iconSize:[0,0]}),interactive:false,zIndexOffset:1000}).addTo(map);
+ allB.addEventListener('click',function(){all(true)});sel(cur,false);
+ map.on('click',function(){if(touch&&!map.dragging.enabled()){map.dragging.enable();}});}
+function load(){if(window.L){init();return;}var c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet.css';document.head.appendChild(c);
+ var s=document.createElement('script');s.src='vendor/leaflet.js';s.onload=init;s.onerror=function(){msg.textContent='The map could not load. Use the Google Maps button below to see the location.';};document.head.appendChild(s);}
+card(cur);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load();}},{rootMargin:'500px 0px'});io.observe(mw);}else load();
 })();</script>
 
 <style>
