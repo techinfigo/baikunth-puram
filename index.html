@@ -583,13 +583,72 @@ details p{margin:0 0 20px 36px;font-size:15px;line-height:1.6;color:var(--ink);m
 @media(max-width:780px){.steps ol{grid-template-columns:1fr}}
 </style>
 <section class="steps"><div class="wrap">
-<div class="eyebrow">How to book</div>
-<h2>Three simple steps to your address in Vrindavan</h2>
-<ol>
-<li><h3>Fix a free visit</h3><p>Fill the form or call 89589 04800. We agree a day and time that suits you.</p></li>
-<li><h3>See it yourself</h3><p>Walk the colony, see the villa and the approved map, and choose what you like.</p></li>
-<li><h3>Book with confidence</h3><p>Pay the booking amount and complete the paperwork with our team.</p></li>
-</ol>
+<style>
+.rj-hd h2{margin-top:10px}.rj-hd h2 em{font-style:italic;color:var(--goldd)}
+.rj-st{position:relative;margin-top:30px;border-radius:26px;overflow:hidden;background:linear-gradient(#F6EBC9 0,#EEF0DC 40%,#CFE0B4 100%);border:1px solid var(--line);aspect-ratio:1120/450;box-shadow:0 20px 44px rgba(10,42,32,.12)}
+.rj-sun{position:absolute;right:9%;top:-30px;width:170px;height:170px;border-radius:50%;background:radial-gradient(#F7D774,rgba(247,215,116,0) 70%);pointer-events:none}
+.rj-st svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.rj-st svg.rj-v{display:none}
+.rj-sg{position:absolute;width:236px;background:var(--green);color:#EDE7D3;border-radius:14px;padding:12px 14px 13px;box-shadow:0 0 0 3px #FBF8EE,0 0 0 4.5px var(--gold),0 16px 28px rgba(10,42,32,.28);z-index:2;transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .4s ease,background .4s ease}
+.rj-sg u{text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:2.5px;color:#F0D98C;display:block}
+.rj-sg b{font-family:var(--disp);font-size:24px;font-weight:600;color:#FBF8EE;display:block;line-height:1.1;margin:2px 0 4px}
+.rj-sg span{font-size:12.5px;line-height:1.4;display:block}
+.rj-sg i{position:absolute;left:50%;bottom:-44px;width:5px;height:44px;background:#6b5a2e;transform:translateX(-50%);border-radius:0 0 3px 3px}
+.rj-sg.on{background:var(--deep);transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 3px #FBF8EE,0 0 0 4.5px #F0D98C,0 0 34px rgba(240,217,140,.75),0 18px 30px rgba(10,42,32,.3)}
+.rj-s1{left:13%;top:17%}.rj-s2{left:41.5%;top:29%}.rj-s3{left:65%;top:6%}
+.rj-home{position:absolute;left:14px;bottom:9%;font-size:11px;font-weight:800;letter-spacing:2px;color:#5d6a62;background:#FBF8EE;border-radius:999px;padding:6px 12px;z-index:2}
+.rj-gate{position:absolute;right:1.6%;top:33%;width:118px;text-align:center;z-index:2}
+.rj-arch{width:92px;height:118px;margin:0 auto;border-radius:46px 46px 8px 8px;background:var(--deep);box-shadow:0 0 0 5px #FBF8EE,0 0 0 7px var(--gold),0 10px 24px rgba(10,42,32,.3);overflow:hidden;transition:box-shadow .6s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.rj-arch img{width:100%;height:100%;object-fit:cover}
+.rj-gate b{display:block;margin-top:10px;font-family:var(--disp);font-size:19px;font-weight:700;color:var(--green);line-height:1.05}
+.rj-st.done .rj-arch{box-shadow:0 0 0 5px #FBF8EE,0 0 0 7px #F0D98C,0 0 60px 14px rgba(240,217,140,.95);transform:scale(1.07)}
+@media(max-width:900px){
+.rj-st{aspect-ratio:auto;height:760px;margin-top:22px;background:linear-gradient(#F6EBC9 0,#EEF0DC 30%,#CFE0B4 100%)}
+.rj-st svg.rj-h{display:none}.rj-st svg.rj-v{display:block;width:96px;height:760px}
+.rj-sg{left:104px;right:14px;width:auto}.rj-sg i{left:-22px;bottom:auto;top:50%;width:22px;height:5px;transform:none;border-radius:3px 0 0 3px}
+.rj-s1{top:74px}.rj-s2{top:270px}.rj-s3{top:466px}
+.rj-sg.on{transform:translateX(4px) scale(1.02)}
+.rj-home{left:auto;right:14px;top:16px;bottom:auto}.rj-sun{right:-40px}
+.rj-gate{right:auto;left:104px;top:auto;bottom:22px;width:auto;display:flex;align-items:center;gap:14px;text-align:left}.rj-arch{width:74px;height:96px;margin:0}.rj-gate b{margin:0;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.rj-sg,.rj-arch{transition:none}}
+</style>
+<div class="rj-hd"><div class="eyebrow">How to book</div>
+<h2>Three simple steps to <em>your address in Vrindavan</em></h2></div>
+<div class="rj-st" id="rj">
+<div class="rj-sun"></div>
+<svg class="rj-h" viewBox="0 0 1120 450" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-20 390 C 150 390, 190 262, 340 262 S 490 372, 640 342 S 770 182, 920 202 S 1040 262, 1070 262" fill="none" stroke="#b9c79b" stroke-width="64" stroke-linecap="round"/>
+<path id="rj-ph" d="M-20 390 C 150 390, 190 262, 340 262 S 490 372, 640 342 S 770 182, 920 202 S 1040 262, 1070 262" fill="none" stroke="#39463f" stroke-width="44" stroke-linecap="round"/>
+<path d="M-20 390 C 150 390, 190 262, 340 262 S 490 372, 640 342 S 770 182, 920 202 S 1040 262, 1070 262" fill="none" stroke="#F0D98C" stroke-width="3" stroke-dasharray="16 14"/>
+<g id="rj-tr"></g>
+<g id="rj-ch"><ellipse cx="0" cy="13" rx="34" ry="4" fill="rgba(0,0,0,.28)"/><path d="M-40 4 L-36 -8 Q-34 -12 -28 -13 L-16 -14 L-6 -23 Q-4 -25 0 -25 L16 -25 Q20 -25 23 -22 L32 -13 Q42 -11 42 -2 L42 4 Q42 8 38 8 L-36 8 Q-40 8 -40 4Z" fill="#FBF8EE" stroke="#C9A24B" stroke-width="2"/><path d="M-12 -14 L-4 -21 L6 -21 L6 -14Z M10 -14 L10 -21 L17 -21 L25 -14Z" fill="#1F5B43"/><circle cx="-22" cy="9" r="7" fill="#0F2E22"/><circle cx="-22" cy="9" r="2.6" fill="#C9A24B"/><circle cx="24" cy="9" r="7" fill="#0F2E22"/><circle cx="24" cy="9" r="2.6" fill="#C9A24B"/></g>
+</svg>
+<svg class="rj-v" viewBox="0 0 96 760" aria-hidden="true">
+<path d="M48 -20 C 48 60, 70 100, 62 190 S 26 300, 36 390 S 70 500, 58 590 S 46 680, 46 700" fill="none" stroke="#b9c79b" stroke-width="54" stroke-linecap="round"/>
+<path id="rj-pv" d="M48 -20 C 48 60, 70 100, 62 190 S 26 300, 36 390 S 70 500, 58 590 S 46 680, 46 700" fill="none" stroke="#39463f" stroke-width="36" stroke-linecap="round"/>
+<path d="M48 -20 C 48 60, 70 100, 62 190 S 26 300, 36 390 S 70 500, 58 590 S 46 680, 46 700" fill="none" stroke="#F0D98C" stroke-width="2.5" stroke-dasharray="13 12"/>
+<g id="rj-cv"><ellipse cx="0" cy="0" rx="13" ry="22" fill="rgba(0,0,0,.25)" transform="translate(2,2)"/><rect x="-11" y="-20" width="22" height="40" rx="8" fill="#FBF8EE" stroke="#C9A24B" stroke-width="2"/><rect x="-8" y="-11" width="16" height="9" rx="2.5" fill="#1F5B43"/><rect x="-8" y="6" width="16" height="7" rx="2.5" fill="#1F5B43"/></g>
+</svg>
+<div class="rj-sg rj-s1"><u>STEP 1</u><b>Fix a free visit</b><span>Fill the form or call 89589 04800. We agree a day and time that suits you.</span><i></i></div>
+<div class="rj-sg rj-s2"><u>STEP 2</u><b>See it yourself</b><span>Walk the colony, see the villa and the approved map, and choose what you like.</span><i></i></div>
+<div class="rj-sg rj-s3"><u>STEP 3</u><b>Book with confidence</b><span>Pay the booking amount and complete the paperwork with our team.</span><i></i></div>
+<div class="rj-home">YOUR HOME TODAY</div>
+<div class="rj-gate"><div class="rj-arch"><img src="img/gate.jpg" alt="Baikunth Puram gate, artist's impression" loading="lazy"></div><b>Your address in Vrindavan</b></div>
+</div>
+<script>(function(){var st=document.getElementById('rj');if(!st)return;
+var NS='http://www.w3.org/2000/svg',tr=document.getElementById('rj-tr');
+[[80,280,22,'#4E9A62'],[236,372,18,'#3F8A5C'],[452,214,20,'#58A873'],[566,426,20,'#3F8A5C'],[738,372,18,'#4E9A62'],[866,122,20,'#58A873'],[1004,356,22,'#3F8A5C'],[168,206,16,'#58A873']].forEach(function(t){var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+t[0]+','+t[1]+')');g.innerHTML='<ellipse cx="0" cy="26" rx="20" ry="6" fill="rgba(0,0,0,.18)"/><rect x="-3" y="4" width="6" height="22" fill="#6b4b2a"/><circle cx="0" cy="-4" r="'+t[2]+'" fill="'+t[3]+'"/>';tr.appendChild(g);});
+var mq=matchMedia('(max-width:900px)'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,sg=st.querySelectorAll('.rj-sg'),
+H={p:document.getElementById('rj-ph'),c:document.getElementById('rj-ch'),at:[.3,.58,.82],a:.04,b:.97},
+V={p:document.getElementById('rj-pv'),c:document.getElementById('rj-cv'),at:[.2,.47,.73],a:.05,b:.97},best=0,tick=false;
+function draw(k){var o=mq.matches?V:H,L=o.p.getTotalLength(),d=(o.a+(o.b-o.a)*k)*L,pt=o.p.getPointAtLength(d),p2=o.p.getPointAtLength(Math.min(L,d+2)),ang=Math.atan2(p2.y-pt.y,p2.x-pt.x)*180/Math.PI;
+ o.c.setAttribute('transform','translate('+pt.x.toFixed(1)+','+(pt.y-(mq.matches?0:10)).toFixed(1)+') rotate('+(mq.matches?ang-90:ang).toFixed(1)+')');
+ for(var i=0;i<3;i++)sg[i].classList.toggle('on',k>=o.at[i]-.02);st.classList.toggle('done',k>=.985);}
+function upd(){tick=false;var r=st.getBoundingClientRect(),vh=innerHeight,k=(vh*.82-r.top)/(r.height+vh*.12);k=Math.max(0,Math.min(1,k));if(k>best)best=k;draw(best);}
+if(rm||!('requestAnimationFrame' in window)){draw(1);return;}
+function on(){if(!tick){tick=true;requestAnimationFrame(upd);}}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',function(){draw(best);on();});upd();})();</script>
 <div class="faq" id="questions">
 <div class="side"><div class="eyebrow">Before you visit</div><h3>Questions buyers ask us first</h3><p>Straight answers. Anything else, ask on WhatsApp and we reply the same day.</p><a class="btn btn-wa" href="https://wa.me/918958904800?text=Namaste%2C%20I%20have%20a%20question%20about%20Baikunth%20Puram%20Colony.">Ask on WhatsApp</a></div>
 <div class="list">
@@ -613,19 +672,65 @@ footer .wrap{display:grid;gap:10px}footer b{color:var(--ivory)}
 @media(max-width:720px){.bar{display:flex}}
 @media(min-width:721px){footer{padding-bottom:30px}}
 </style>
-<section class="end"><div class="wrap">
-<div class="eyebrow" style="color:#E8D9A8">Free site visit</div>
-<h2>Come and see Baikunth Puram for yourself</h2>
+<style>
+.end{position:relative;overflow:hidden;background:var(--deep);color:#EDE7D3;text-align:center;padding:0;--o:1}
+.gt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.gt-ov{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(15,46,34,.84) 0,rgba(15,46,34,.68) 48%,rgba(15,46,34,.4) 100%)}
+.gt-pv{position:absolute;inset:0;perspective:1600px;pointer-events:none;z-index:3}
+.gt-d{position:absolute;top:0;bottom:0;width:50%;background-color:#0c261c;background-image:repeating-linear-gradient(45deg,rgba(201,162,75,.55) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(201,162,75,.55) 0 2px,transparent 2px 22px);border:10px solid var(--goldd);box-shadow:inset 0 0 0 4px var(--gold),0 0 60px rgba(0,0,0,.6);will-change:transform;backface-visibility:hidden}
+.gt-l{left:0;transform-origin:left center;transform:rotateY(calc(var(--o)*80deg));border-radius:0 26px 0 0}
+.gt-r{right:0;transform-origin:right center;transform:rotateY(calc(var(--o)*-80deg));border-radius:26px 0 0 0}
+.gt-d::after{content:"";position:absolute;top:44%;width:16px;height:70px;border-radius:8px;background:#F0D98C}.gt-l::after{right:18px}.gt-r::after{left:18px}
+.gt-in{position:relative;z-index:2;padding:78px 20px 74px;max-width:700px;margin:0 auto;opacity:clamp(0,calc((var(--o) - .3)*2.2),1);transform:scale(calc(.94 + var(--o)*.06))}
+.gt-rr{font-family:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;font-size:20px;color:#F0D98C;letter-spacing:2px}
+.end h2{color:#FBF8EE;font-size:clamp(34px,5vw,54px);margin:14px auto 12px;max-width:620px;text-shadow:0 4px 30px rgba(0,0,0,.6)}.end h2 em{font-style:italic;color:#F0D98C}
+.gt-in p{max-width:470px;margin:0 auto 22px;font-size:16px;color:#EDE7D3}
+.gt-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gt-ph{display:inline-block;font-family:var(--disp);font-size:clamp(46px,7vw,64px);font-weight:700;color:#F0D98C;line-height:1;margin-top:26px;font-variant-numeric:lining-nums tabular-nums;text-decoration:none;white-space:nowrap}
+.gt-nm{font-size:13px;font-weight:800;letter-spacing:3px;color:#E8D9A8;margin-top:8px}
+@media(max-width:720px){.gt-in{padding:60px 50px 56px}.gt-in p{font-size:15px}.gt-d{border-width:7px}.gt-d::after{width:10px;height:48px}.gt-l::after{right:10px}.gt-r::after{left:10px}}
+@media(prefers-reduced-motion:reduce){.end{--o:1!important}}
+footer{position:relative;background:#0A2219;color:#CFD6CC;font-size:13.5px;line-height:1.6;padding:0 0 96px;overflow:hidden}
+.ft-tr{display:block;width:100%;height:34px;background:linear-gradient(var(--gold),var(--gold)) top/100% 6px no-repeat,radial-gradient(circle at 20px 0,var(--gold) 19.5px,transparent 20.5px) 0 5px/40px 22px repeat-x,radial-gradient(circle at 20px 5px,#F2A33A 4.5px,transparent 5.5px) 0 22px/40px 12px repeat-x}
+footer .wrap{display:block}.ft-g{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:44px;padding-top:34px;position:relative;z-index:2}
+.ft-lg{display:flex;gap:12px;align-items:center;margin-bottom:12px}.ft-lg img{width:50px;height:50px;border-radius:50%;background:#fff;object-fit:contain;padding:5px;box-shadow:0 0 0 1.5px var(--gold)}
+.ft-lg b{font-family:var(--disp);font-size:26px;color:#FBF8EE;display:block;line-height:1}.ft-lg span{font-size:10px;font-weight:800;letter-spacing:2px;color:#E8D9A8}
+.ft-k{font-size:11px;font-weight:800;letter-spacing:3px;color:#E8D9A8;margin-bottom:10px}
+footer a{color:#CFD6CC;text-decoration:none}footer a:hover{color:#F0D98C}footer .ft-w{color:#FBF8EE;font-weight:700}
+.ft-links a{display:block}
+.ft-wm{font-family:var(--disp);font-weight:700;font-size:clamp(34px,10vw,136px);line-height:.9;overflow:hidden;color:transparent;-webkit-text-stroke:1.5px rgba(201,162,75,.55);white-space:nowrap;text-align:center;letter-spacing:0;margin:26px 0 6px;user-select:none}
+.ft-ln{font-size:11.5px;color:#8fa195;border-top:1px solid rgba(201,162,75,.25);padding-top:12px;position:relative;z-index:2}
+@media(min-width:721px){footer{padding-bottom:26px}}
+@media(max-width:820px){.ft-g{grid-template-columns:1fr;gap:22px}.ft-links a{display:inline-block;margin-right:16px}}
+</style>
+<section class="end" id="end">
+<img class="gt-bg" src="img/street.jpg" alt="" loading="lazy">
+<div class="gt-ov"></div>
+<div class="gt-pv" aria-hidden="true"><div class="gt-d gt-l"></div><div class="gt-d gt-r"></div></div>
+<div class="gt-in">
+<div class="gt-rr" lang="hi">॥ राधे राधे ॥</div>
+<h2>The gate is open. <em>Come and see it yourself.</em></h2>
 <p>A visit takes about an hour. Bring your family, ask every question and decide without pressure.</p>
-<div class="row"><a class="btn btn-gold" href="#visit">Book my visit</a><a class="btn btn-wa" href="https://wa.me/918958904800?text=Namaste%2C%20I%20want%20to%20visit%20Baikunth%20Puram%20Colony.">WhatsApp us</a></div>
-<div class="big">89589 04800</div>
-<div>Samiksha Agarwal</div>
-</div></section>
-<footer><div class="wrap">
-<div><b>Baikunth Puram Colony</b>, a project by Shri Ji Housing. Khasra No. 331, Radhakund-Raal Road, Mauja Bati, Tehsil and District Mathura, Uttar Pradesh. Near Hanumant Vihar.</div>
-<div>Samiksha Agarwal 89589 04800 · Rajesh Agarwal 94126 71290, 98370 29310</div>
-<div>Images of the gate, roads, villas and facilities are artist's impressions or representative images. Prices, sizes, travel times and figures are as shared by the developer and may change; please verify before booking.</div>
+<div class="gt-row"><a class="btn btn-gold" href="#visit">Book my visit →</a><a class="btn btn-wa" href="https://wa.me/918958904800?text=Namaste%2C%20I%20want%20to%20visit%20Baikunth%20Puram%20Colony.">WhatsApp us</a></div>
+<div><a class="gt-ph" href="tel:+918958904800">89589 04800</a></div>
+<div class="gt-nm">SAMIKSHA AGARWAL</div>
+</div>
+</section>
+<footer>
+<span class="ft-tr" aria-hidden="true"></span>
+<div class="wrap">
+<div class="ft-g">
+<div><div class="ft-lg"><img src="img/logo.png" alt="Shri Ji Housing logo"><div><b>Baikunth Puram</b><span>A SHRI JI HOUSING COLONY</span></div></div>Khasra No. 331, Radhakund-Raal Road, Mauja Bati, Tehsil and District Mathura, Uttar Pradesh. Near Hanumant Vihar.</div>
+<div><div class="ft-k">TALK TO US</div><span class="ft-w">Samiksha Agarwal</span> · <a href="tel:+918958904800">89589 04800</a><br><span class="ft-w">Rajesh Agarwal</span> · <a href="tel:+919412671290">94126 71290</a>, <a href="tel:+919837029310">98370 29310</a><br><a href="https://wa.me/918958904800?text=Namaste%2C%20I%20want%20to%20know%20about%20Baikunth%20Puram%20Colony.">WhatsApp</a> · <a href="https://maps.google.com/?q=27.557068,77.595779" target="_blank" rel="noopener">Open in Google Maps</a></div>
+<div class="ft-links"><div class="ft-k">ON THIS PAGE</div><a href="#villa">Villa and price</a><a href="#location">Location</a><a href="#highlights">Highlights</a><a href="#questions">Questions</a></div>
+</div>
+<div class="ft-wm" aria-hidden="true">Baikunth Puram</div>
+<div class="ft-ln">Images of the gate, roads, villas and facilities are artist's impressions or representative images. Prices, sizes, travel times and figures are as shared by the developer and may change; please verify before booking.</div>
 </div></footer>
+<script>(function(){var s=document.getElementById('end');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches||!('requestAnimationFrame' in window))return;
+var best=0,tick=false;function upd(){tick=false;var r=s.getBoundingClientRect(),vh=innerHeight,k=(vh*.9-r.top)/(vh*.55);k=Math.max(0,Math.min(1,k));if(k>best)best=k;s.style.setProperty('--o',best.toFixed(3));}
+if(s.getBoundingClientRect().top<innerHeight*.5)return;
+function on(){if(!tick){tick=true;requestAnimationFrame(upd);}}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);upd();})();</script>
 <style>
 /* Motion: everything is visible at rest; script only adds entrance states to parts below the fold. */
 .hero{overflow:hidden}
