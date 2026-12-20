@@ -553,7 +553,7 @@ function road(i){rt.forEach(function(l){map.removeLayer(l)});rt=[];var g=D[i][4]
 function sel(i,zoom){cur=i;card(i);if(!map)return;mk.forEach(function(m,k){var e=m.getElement();if(e&&e.firstChild)e.firstChild.classList.toggle('on',k===i);m.setZIndexOffset(k===i?900:0);});
  var bd=L_.latLngBounds(D[i][4].concat([D[i][2],HOME]));
  if(zoom){allB.hidden=false;var o={padding:[70,70],maxZoom:14};if(rm)map.fitBounds(bd,o);else map.flyToBounds(bd,Object.assign({duration:.9},o));setTimeout(function(){road(i)},rm?0:950);}else road(i);}
-function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var o={padding:[46,46]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;}
+function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var o={paddingTopLeft:[56,70],paddingBottomRight:[76,56]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;}
 function init(){L_=window.L;if(!L_||map)return;msg.style.display='none';var touch=L_.Browser.mobile;
  map=L_.map(mw,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:true,attributionControl:true,zoomSnap:.25,minZoom:9,maxZoom:16});map.attributionControl.setPrefix(false);
  var tl=L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
