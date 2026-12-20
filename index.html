@@ -510,6 +510,23 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 .lr-ft{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
 @media(max-width:940px){.lr{grid-template-columns:minmax(0,1fr);gap:18px}.lr-side{min-width:0}.lr-mw{order:-1;min-height:400px}.lr-ls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.lr-ls button{padding:7px 8px;gap:8px;font-size:13px}.lr-ls button b{width:50px;font-size:23px}.lr-ls button u{display:none}.lr-ls button.on{transform:none}}
 @media(max-width:620px){.lr-mw{min-height:380px;border-radius:20px}.lr-side{display:flex;flex-direction:column}.lr-ls{order:-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 12px;padding:2px 20px 6px;scroll-padding:0 20px}.lr-ls::-webkit-scrollbar{display:none}.lr-ls li{flex:none}.lr-ls button{width:auto;gap:7px;padding:8px 14px;border:1.5px solid var(--line);background:#fff;border-radius:999px;white-space:nowrap;font-size:13px}.lr-ls button b{width:auto;font-size:19px}.lr-ls button b i{font-size:9.5px;margin-left:3px}.lr-ls button.on{border-color:var(--green)}.lr-cd b{font-size:46px}.lr-p{width:100px;transform:translate(-50%,-54px);transform-origin:50% 54px}.lr-p .pn{width:36px;height:36px;margin:10px auto 8px;border-width:2.5px}.lr-p.on{transform:translate(-50%,-54px) scale(1.18)}.lr-p b{font-size:10px;padding:2px 7px}#lr-map.sel .lr-p:not(.on){transform:translate(-50%,-54px) scale(.74);opacity:.8}#lr-map.sel .lr-p:not(.on) b{display:none}.lr-home{transform:translate(-50%,-68px)}.lr-home i{width:46px;height:46px;margin:12px auto 10px;border-width:3px}.lr-home b{font-size:14px}}
+@media(min-width:941px){
+.lr{display:block;position:relative;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1.5px var(--gold),0 24px 50px rgba(10,42,32,.2)}
+.lr-mw{min-height:640px;border-radius:0;box-shadow:none}
+.lr-side{position:absolute;left:0;top:0;bottom:0;z-index:2;width:480px;padding:24px 120px 24px 24px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(15,46,34,.97) 0,rgba(15,46,34,.95) 56%,rgba(15,46,34,.62) 78%,rgba(15,46,34,0) 100%);pointer-events:none}
+.lr-side>*{pointer-events:auto}
+.lr-cd{background:rgba(251,248,238,.07);box-shadow:inset 0 0 0 1px rgba(201,162,75,.6)}
+.lr-ls button{color:#EDE7D3}.lr-ls button b{color:#F0D98C}.lr-ls button b i{color:#B9C4BA}
+.lr-ls button:hover{background:rgba(251,248,238,.1)}
+.lr-ls button.on{background:var(--gold);color:var(--deep);box-shadow:0 10px 22px rgba(0,0,0,.35)}.lr-ls button.on b{color:var(--deep)}.lr-ls button.on b i{color:#3d3211}.lr-ls button.on u{color:var(--deep)}
+.lr-ch span{color:#EDE7D3;border-color:rgba(201,162,75,.6)}.lr-ch b{color:#F0D98C}
+}
+@media(max-width:620px){
+.lr{position:relative}.lr-mw{min-height:470px}
+.lr-ls{position:absolute;left:0;right:0;top:386px;height:84px;margin:0;padding:30px 12px 10px;z-index:2;align-items:flex-end;background:linear-gradient(rgba(15,46,34,0),rgba(15,46,34,.92) 58%);border-radius:0 0 20px 20px;scroll-padding:0 12px}
+.lr-ls button{border-color:#fff}.lr-ls button.on{border-color:var(--gold);background:var(--gold);color:var(--deep)}.lr-ls button.on b{color:var(--deep)}.lr-ls button.on b i{color:#3d3211}
+#lr-map .leaflet-bottom{bottom:80px}
+}
 @media(prefers-reduced-motion:reduce){.lr-p,.lr-ls button{transition:none}}
 </style>
 <section class="place" id="location"><div class="wrap">
@@ -550,10 +567,10 @@ function road(i){rt.forEach(function(l){map.removeLayer(l)});rt=[];var g=D[i][4]
  setTimeout(function(){var e=c.getElement();if(e){e.style.transition='opacity .4s ease';}c.setStyle({opacity:1});},900);}
 function sel(i,zoom,inst){cur=i;card(i);if(!map)return;mw.classList.toggle('sel',!!zoom);mk.forEach(function(m,k){var e=m.getElement();if(e&&e.firstChild)e.firstChild.classList.toggle('on',k===i);m.setZIndexOffset(k===i?900:0);});
  var bd=L_.latLngBounds(D[i][4].concat([D[i][2],HOME]));
- if(zoom){allB.hidden=false;var sm=innerWidth<=620,o={paddingTopLeft:sm?[56,92]:[70,70],paddingBottomRight:sm?[96,44]:[80,70],maxZoom:14};if(rm||inst)map.fitBounds(bd,o);else map.flyToBounds(bd,Object.assign({duration:.9},o));setTimeout(function(){road(i)},(rm||inst)?60:950);}else road(i);}
-function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var o={paddingTopLeft:[56,70],paddingBottomRight:[76,56]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;mw.classList.remove('sel');}
+ if(zoom){allB.hidden=false;var sm=innerWidth<=620,big=innerWidth>940,o={paddingTopLeft:sm?[56,92]:big?[450,90]:[70,70],paddingBottomRight:sm?[96,120]:[90,70],maxZoom:14};if(rm||inst)map.fitBounds(bd,o);else map.flyToBounds(bd,Object.assign({duration:.9},o));setTimeout(function(){road(i)},(rm||inst)?60:950);}else road(i);}
+function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var sm=innerWidth<=620,big=innerWidth>940,o={paddingTopLeft:big?[450,80]:[56,70],paddingBottomRight:sm?[76,110]:[76,56]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;mw.classList.remove('sel');}
 function init(){L_=window.L;if(!L_||map)return;msg.style.display='none';var touch=L_.Browser.mobile;
- map=L_.map(mw,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:true,attributionControl:true,zoomSnap:.25,minZoom:9,maxZoom:16});map.attributionControl.setPrefix(false);
+ map=L_.map(mw,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:false,attributionControl:true,zoomSnap:.25,minZoom:9,maxZoom:16});map.attributionControl.setPrefix(false);L_.control.zoom({position:'bottomright'}).addTo(map);
  var tl=L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
  tl.on('tileerror',function(){msg.style.display='flex';msg.textContent='The map could not load here. Use the Google Maps button below to see the location.';});
  all(false);
