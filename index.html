@@ -399,27 +399,42 @@ t.forEach(function(b,i){b.addEventListener('click',function(){go(i)});b.addEvent
 document.querySelectorAll('.offers a[data-type]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-type');if(s)s.value=a.getAttribute('data-type');});});})();</script>
 
 <style>
-.why{background:var(--deep);color:var(--ivory);position:relative;overflow:hidden}
-.why>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
-.why .wrap{position:relative}.why h2{color:var(--ivory)}.why .eyebrow{color:#E8D9A8}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.nums div{border:1px solid rgba(232,217,168,.5);border-radius:18px;padding:22px 20px;background:rgba(15,46,34,.55)}
-.nums b{display:block;font-family:var(--disp);font-size:clamp(40px,5vw,58px);line-height:1;color:#F0D98C;font-variant-numeric:tabular-nums}
-.nums span{display:block;margin-top:10px;font-size:15px;color:#EDE7D3}
-.why .note{color:#C9C3AE;margin-top:16px}
-@media(max-width:780px){.nums{grid-template-columns:1fr}}
+.why{background:#FBF8EE;position:relative;overflow:hidden;padding:76px 0 60px}
+.why::before{content:"";position:absolute;left:50%;top:-180px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(201,162,75,.16),transparent 66%);pointer-events:none}
+.why .wrap{position:relative}
+.wy-hd{text-align:center}.wy-hd h2{margin-top:10px}.wy-hd h2 em{font-style:italic;color:var(--goldd)}
+.wy-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:44px;align-items:start}
+.wy-a{position:relative;aspect-ratio:3/4;border-radius:999px 999px 22px 22px;overflow:hidden;margin:8px;box-shadow:0 0 0 6px #FBF8EE,0 0 0 8px var(--gold),0 26px 50px rgba(10,42,32,.25);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.wy-a:nth-child(2){margin-top:30px;transition-delay:.14s}.wy-a:nth-child(3){transition-delay:.28s}
+.wy-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.wy-a:hover img{transform:scale(1.08)}
+.wy-a::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,46,34,.05) 30%,rgba(15,46,34,.93) 76%)}
+.wy-a div{position:absolute;left:22px;right:22px;bottom:26px;z-index:2;text-align:center;color:#EDE7D3}
+.wy-a b{font-family:var(--disp);font-weight:700;font-size:clamp(40px,4.6vw,58px);color:#F0D98C;line-height:1;display:block;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.wy-a b i{font-style:normal;font-family:var(--body);font-weight:700;font-size:.6em;margin-right:.04em;vertical-align:.12em}
+.wy-a span{font-size:14px;line-height:1.45;display:block;margin-top:8px}
+.why.wypre .wy-a{transform:translateY(70px);opacity:0}
+.why .note{text-align:center;color:#6B756F;margin-top:30px}
+.wy-sw{display:none}
+@media(max-width:860px){.wy-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -22px 0;padding:6px 22px 26px;scrollbar-width:none}.wy-row::-webkit-scrollbar{display:none}.wy-a{flex:0 0 76%;scroll-snap-align:center}.wy-a:nth-child(2){margin-top:8px}.wy-sw{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--goldd);margin-top:2px}.why{padding:54px 0 44px}.why .note{margin-top:18px;text-align:left}}
+@media(prefers-reduced-motion:reduce){.wy-a,.wy-a img{transition:none}}
 </style>
-<section class="why"><img src="img/vrindavan.jpg" alt="">
-<div class="wrap">
-<div class="eyebrow">Why Vrindavan, why now</div>
-<h2>Faith brings people here every day of the year</h2>
-<div class="nums">
-<div><b>9 crore+</b><span>tourists visited Mathura in 2024, up from about 7.8 crore in 2023</span></div>
-<div><b>1 lakh</b><span>visitors in Vrindavan on a weekend day, and about 5 lakh during Holi and Janmashtami</span></div>
-<div><b>₹4,560 crore</b><span>of new roads linking Mathura with five other pilgrimage cities of Uttar Pradesh</span></div>
+<section class="why" id="why"><div class="wrap">
+<div class="wy-hd"><div class="eyebrow">Why Vrindavan, why now</div>
+<h2>Faith brings people here <em>every day of the year</em></h2></div>
+<div class="wy-row">
+<div class="wy-a"><img src="img/why1.jpg" alt="Temple in Vrindavan, artist's impression" loading="lazy"><div><b><u data-n="9" style="text-decoration:none">9</u> crore+</b><span>tourists visited Mathura in 2024, up from about 7.8 crore in 2023</span></div></div>
+<div class="wy-a"><img src="img/why2.jpg" alt="Devotees walking to a temple, artist's impression" loading="lazy"><div><b>1 lakh</b><span>visitors in Vrindavan on a weekend day, and about 5 lakh during Holi and Janmashtami</span></div></div>
+<div class="wy-a"><img src="img/why3.jpg" alt="New highway through green fields, artist's impression" loading="lazy"><div><b><i>₹</i><u data-n="4560" style="text-decoration:none">4,560</u> cr</b><span>of new roads linking Mathura with five other pilgrimage cities of Uttar Pradesh</span></div></div>
 </div>
-<p class="note">Tourist arrivals: Tourism Department data reported by Vrindavan Today, 22 December 2025. Other figures as shared by the developer from public sources; subject to verification.</p>
+<div class="wy-sw">Swipe to see all three →</div>
+<p class="note">Tourist arrivals: Tourism Department data reported by Vrindavan Today, 22 December 2025. Other figures as shared by the developer from public sources; subject to verification. Pictures are artist's impressions.</p>
 </div></section>
+<script>(function(){var s=document.getElementById('why');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+if(s.getBoundingClientRect().top<innerHeight*0.9)return;s.classList.add('wypre');
+new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();s.classList.remove('wypre');
+s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data-n'),t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);u.textContent=Math.round(to*k).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);});
+},{threshold:.25}).observe(s.querySelector('.wy-row'));})();</script>
 
 <style>
 .place .map{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,42,32,.12);background:#EEEEE8}
