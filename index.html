@@ -648,7 +648,7 @@ function draw(k){var o=mq.matches?V:H,L=o.p.getTotalLength(),d=(o.a+(o.b-o.a)*k)
 function upd(){tick=false;var r=st.getBoundingClientRect(),vh=innerHeight,k=(vh*.82-r.top)/(r.height+vh*.12);k=Math.max(0,Math.min(1,k));if(k>best)best=k;draw(best);}
 if(rm||!('requestAnimationFrame' in window)){draw(1);return;}
 function on(){upd();}
-addEventListener('scroll',on,{passive:true});addEventListener('resize',on);document.addEventListener('visibilitychange',on);upd();})();</script>
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);document.addEventListener('visibilitychange',on);upd();var iv=setInterval(function(){upd();if(best>=1)clearInterval(iv);},350);})();</script>
 <div class="faq" id="questions">
 <div class="side"><div class="eyebrow">Before you visit</div><h3>Questions buyers ask us first</h3><p>Straight answers. Anything else, ask on WhatsApp and we reply the same day.</p><a class="btn btn-wa" href="https://wa.me/918958904800?text=Namaste%2C%20I%20have%20a%20question%20about%20Baikunth%20Puram%20Colony.">Ask on WhatsApp</a></div>
 <div class="list">
@@ -730,7 +730,7 @@ footer a{color:#CFD6CC;text-decoration:none}footer a:hover{color:#F0D98C}footer 
 <script>(function(){var s=document.getElementById('end');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches||!('requestAnimationFrame' in window))return;
 var best=0,tick=false;function upd(){tick=false;var r=s.getBoundingClientRect(),vh=innerHeight,k=(vh*.9-r.top)/(vh*.55);k=Math.max(0,Math.min(1,k));if(k>best)best=k;s.style.setProperty('--o',best.toFixed(3));}
 if(s.getBoundingClientRect().top<innerHeight*.5)return;
-function on(){upd();}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);document.addEventListener('visibilitychange',on);upd();})();</script>
+function on(){upd();}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);document.addEventListener('visibilitychange',on);upd();var iv=setInterval(function(){upd();if(best>=1)clearInterval(iv);},350);})();</script>
 <style>
 /* Motion: everything is visible at rest; script only adds entrance states to parts below the fold. */
 .hero{overflow:hidden}
