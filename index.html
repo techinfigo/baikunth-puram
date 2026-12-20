@@ -468,37 +468,104 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 @media(max-width:760px){.place .map{overflow-x:auto}.pcard{width:230px}.pcard img{height:96px}}
 @media(max-width:440px){.times{grid-template-columns:1fr}}
 </style>
+<style>
+.place{background:#FBF8EE;overflow:hidden}
+.lr-hd h2{margin-top:10px;max-width:640px}.lr-hd h2 em{font-style:italic;color:var(--goldd)}
+.lr{display:grid;grid-template-columns:372px minmax(0,1fr);gap:34px;margin-top:30px;align-items:center}
+.lr-cd{position:relative;background:var(--deep);color:#EDE7D3;border-radius:20px;padding:18px 20px;min-height:118px;overflow:hidden;box-shadow:0 16px 34px rgba(10,42,32,.25)}
+.lr-cd img{position:absolute;right:0;top:0;width:42%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);transition:opacity .4s}
+.lr-cd img[hidden]{display:block;opacity:0}
+.lr-cd small{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#E8D9A8;display:block}
+.lr-cd b{font-family:var(--disp);font-size:54px;font-weight:700;color:#F0D98C;line-height:1;display:block;font-variant-numeric:lining-nums;margin:2px 0}
+.lr-cd b i{font-style:normal;font-family:var(--body);font-size:15px;font-weight:800;letter-spacing:1px;margin-left:6px}
+.lr-cd span{position:relative;font-weight:700;font-size:15.5px;color:#FBF8EE;display:block;max-width:62%}
+.lr-ls{list-style:none;margin:12px 0 0;padding:0}
+.lr-ls button{width:100%;display:flex;align-items:center;gap:14px;padding:7px 14px;border:0;background:transparent;border-radius:12px;font:700 14.5px var(--body);color:var(--ink);cursor:pointer;text-align:left;transition:background .25s,color .25s,transform .25s}
+.lr-ls button b{font-family:var(--disp);font-size:27px;font-weight:700;color:var(--green);width:66px;line-height:1;font-variant-numeric:lining-nums;flex:none}
+.lr-ls button b i{font-style:normal;font-family:var(--body);font-size:10.5px;font-weight:800;margin-left:4px;color:#7B8A80}
+.lr-ls button span{flex:1}.lr-ls button u{text-decoration:none;color:var(--gold);font-size:17px}
+.lr-ls button:hover{background:#EFE7CF}
+.lr-ls button.on{background:var(--green);color:#FBF8EE;transform:translateX(6px);box-shadow:0 10px 22px rgba(10,42,32,.22)}
+.lr-ls button.on b{color:#F0D98C}.lr-ls button.on b i{color:#E8D9A8}.lr-ls button.on u{color:#F0D98C}
+.lr-ls button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.lr-ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lr-ch span{border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}.lr-ch b{color:var(--green)}
+.lr-st{position:relative;aspect-ratio:760/620;width:100%;max-width:760px;margin:0 auto}
+.lr-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lr-rg{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-dasharray:4 5}
+.lr-rl{font-family:var(--body);font-size:10.5px;font-weight:800;letter-spacing:2px;fill:var(--goldd);text-anchor:middle}
+.lr-rb{fill:#FBF8EE}
+.lr-pu{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;transform-origin:380px 310px;animation:lrpu 4.2s ease-out infinite}
+.lr-pu.b{animation-delay:2.1s}
+@keyframes lrpu{0%{transform:scale(.28);opacity:.55}100%{transform:scale(1);opacity:0}}
+.lr-rd{fill:none;stroke-linecap:round}
+.lr-rd.a{stroke:#b9c79b;stroke-width:17}.lr-rd.b{stroke:#39463f;stroke-width:11}.lr-rd.c{stroke:#F0D98C;stroke-width:1.6;stroke-dasharray:7 7}
+.lr-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);width:11.5%;aspect-ratio:84/104;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 0 0 5px #FBF8EE,0 0 0 7px var(--gold),0 0 50px rgba(201,162,75,.8);z-index:3}
+.lr-c img{width:100%;height:100%;object-fit:cover}
+.lr-cl{position:absolute;left:50%;top:60.5%;transform:translateX(-50%);font-family:var(--disp);font-size:19px;font-weight:700;color:var(--green);background:#FBF8EE;padding:0 8px;z-index:3;white-space:nowrap;border-radius:8px}
+.lr-p{position:absolute;transform:translate(-50%,-50%);text-align:center;width:124px;z-index:2;background:none;border:0;padding:0;cursor:pointer;font-family:var(--body);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .4s ease}
+.lr-p img,.lr-p u{width:56px;height:56px;border-radius:50%;margin:0 auto;display:block;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 10px 20px rgba(10,42,32,.25);transition:box-shadow .3s}
+.lr-p u{width:16px;height:16px;background:var(--green);box-shadow:0 0 0 4px rgba(31,91,67,.2)}
+.lr-p b{display:inline-block;background:var(--green);color:#F0D98C;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;margin-top:-9px;position:relative;white-space:nowrap}
+.lr-p.sm b{margin-top:5px}
+.lr-p span{display:block;font-size:11.5px;font-weight:700;line-height:1.15;margin-top:3px;color:var(--ink)}
+.lr-p.nl span{display:none}.lr-p.nl.on span{display:inline-block;background:#FBF8EE;border-radius:6px;padding:1px 5px}
+.lr-p.on{transform:translate(-50%,-50%) scale(1.16);z-index:4}
+.lr-p.on img{box-shadow:0 0 0 3px #fff,0 0 0 5px #F0D98C,0 0 30px rgba(201,162,75,.95)}
+.lr-p.on u{background:var(--gold);box-shadow:0 0 0 5px rgba(201,162,75,.35),0 0 22px rgba(201,162,75,.9)}
+.lr-p.on b{background:var(--gold);color:var(--deep)}
+.lr-p:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.lr.lrpre .lr-p{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.lr-ft{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+@media(max-width:940px){.lr{grid-template-columns:1fr;gap:18px}.lr-st{order:-1}.lr-ls{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.lr-ls button{padding:6px 8px;gap:8px;font-size:13px}.lr-ls button b{width:50px;font-size:23px}.lr-ls button u{display:none}.lr-ls button.on{transform:none}}
+@media(max-width:620px){.lr-p{width:84px}.lr-p img{width:38px;height:38px}.lr-p u{width:12px;height:12px}.lr-p b{font-size:9.5px;padding:2px 6px;margin-top:-7px}.lr-p.sm b{margin-top:3px}.lr-p span{display:none;font-size:10.5px;background:#FBF8EE;border-radius:6px;padding:1px 4px}.lr-p.on span{display:inline-block}.lr-cl{font-size:13px;top:62%}.lr-rl{font-size:13px}.lr-c{box-shadow:0 0 0 3px #FBF8EE,0 0 0 4.5px var(--gold),0 0 30px rgba(201,162,75,.8)}.lr-ls{grid-template-columns:1fr}.lr-cd b{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.lr-pu{animation:none}.lr-p,.lr-ls button{transition:none}}
+</style>
 <section class="place" id="location"><div class="wrap">
-<div class="eyebrow">Location</div>
-<h2>On Radhakund Road, between Vrindavan and Govardhan</h2>
-<div class="map" id="map"><div class="mapin">
-<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="1000" height="560" fill="#EEEEE8"/><g fill="#E4E7DC"><ellipse cx="230" cy="300" rx="190" ry="110"/><ellipse cx="520" cy="500" rx="230" ry="70"/><ellipse cx="470" cy="90" rx="210" ry="70"/><ellipse cx="900" cy="120" rx="120" ry="80"/></g><g stroke="#FFFFFF" stroke-width="2.2" opacity=".9"><path d="M241 310q-108 11 170 -101"/><path d="M92 68q-150 12 242 -32"/><path d="M819 60q-47 43 229 4"/><path d="M283 176q-106 -23 -101 -167"/><path d="M848 266q-21 -41 -152 -22"/><path d="M296 381q-116 65 25 163"/><path d="M397 518q-33 -45 -67 62"/><path d="M286 91q120 -14 -313 -31"/><path d="M586 319q100 -41 103 36"/><path d="M613 295q60 25 -155 -61"/><path d="M312 265q-138 -70 -273 56"/><path d="M641 287q105 46 162 178"/><path d="M351 148q-60 -73 102 -77"/><path d="M650 451q-19 -43 44 43"/><path d="M764 328q125 -40 11 -129"/><path d="M859 63q-43 -19 276 135"/><path d="M882 243q-98 -6 -139 -32"/><path d="M470 26q-139 1 -236 -34"/><path d="M752 334q-151 -8 -25 -16"/><path d="M989 156q50 68 -241 -30"/><path d="M632 196q67 -16 -181 -52"/><path d="M390 162q9 56 -311 6"/><path d="M45 465q-74 3 51 -32"/><path d="M585 99q64 -37 114 -74"/><path d="M116 60q-129 -76 -148 124"/><path d="M693 153q150 -80 239 71"/><path d="M596 255q4 -81 -195 90"/><path d="M299 419q-58 32 -114 -57"/><path d="M449 420q91 -81 -96 35"/><path d="M454 254q59 -35 190 -84"/><path d="M32 37q-30 -26 -72 89"/><path d="M213 237q53 -24 -175 -14"/><path d="M52 322q129 -61 263 26"/><path d="M985 41q93 9 -225 40"/></g><path d="M748 -53 Q890 146 905 186 Q919 226 931 260 Q943 293 926 333 Q909 373 900 426 Q890 479 908 559 L926 639" stroke="#D3E2E6" stroke-width="16"/><path d="M325 487 Q559 498 668 482 L777 466" stroke="#D6D6CC" stroke-width="8.5"/><path d="M325 487 Q559 498 668 482 L777 466" stroke="#FFFFFF" stroke-width="6"/><path d="M325 487 Q204 293 165 189 L125 85" stroke="#D6D6CC" stroke-width="8.5"/><path d="M325 487 Q204 293 165 189 L125 85" stroke="#FFFFFF" stroke-width="6"/><path d="M819 467 Q853 373 860 320 L868 267" stroke="#D6D6CC" stroke-width="8.5"/><path d="M819 467 Q853 373 860 320 L868 267" stroke="#FFFFFF" stroke-width="6"/><path d="M712 317 Q758 286 791 287 Q824 287 846 277 L868 267" stroke="#D6D6CC" stroke-width="9.5"/><path d="M712 317 Q758 286 791 287 Q824 287 846 277 L868 267" stroke="#FFFFFF" stroke-width="7"/><path d="M712 317 Q644 327 584 344 Q524 360 459 387 Q395 414 360 451 L325 487" stroke="#D6D6CC" stroke-width="11.5"/><path d="M712 317 Q644 327 584 344 Q524 360 459 387 Q395 414 360 451 L325 487" stroke="#FFFFFF" stroke-width="9"/><path d="M838 639 Q777 466 745 392 Q712 317 665 236 Q618 154 532 37 L446 -80" stroke="#D6D6CC" stroke-width="14.5"/><path d="M838 639 Q777 466 745 392 Q712 317 665 236 Q618 154 532 37 L446 -80" stroke="#FFFFFF" stroke-width="12"/><path d="M712 317 Q644 327 584 344 Q524 360 459 387 Q395 414 360 451 L325 487" stroke="#C9A24B" stroke-width="2.4" stroke-dasharray="2 9"/><text x="880" y="330" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#9A9F96">VRINDAVAN</text><text x="872" y="520" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="#9A9F96">MATHURA</text><text x="300" y="372" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#8A6A1F" transform="rotate(13 300 372)">RADHAKUND ROAD</text><text x="968" y="200" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#8FB0B8" transform="rotate(82 968 200)">YAMUNA</text><rect x="782" y="528" width="44" height="20" rx="5" fill="#1F5B43"/><text x="804" y="542" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#FBF8EE">NH-19</text><rect x="532" y="57" width="44" height="20" rx="5" fill="#1F5B43"/><text x="554" y="71" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" fill="#FBF8EE">NH-19</text></svg>
-<div class="jewar">↑ Jewar International Airport · 90 min</div>
-<button type="button" class="pin" style="left:12.49%;top:15.17%;--i:0" aria-label="Barsana, 40 min"><img src="img/p_barsana.jpg" alt=""><b>40 min</b><em>Barsana</em></button>
-<button type="button" class="pin" style="left:39.49%;top:73.97%;--i:1" aria-label="Radha Kund, 15 min"><img src="img/p_radhakund.jpg" alt=""><b>15 min</b><em>Radha Kund</em></button>
-<button type="button" class="pin" style="left:32.54%;top:87.05%;--i:2" aria-label="Govardhan, 20 min"><img src="img/p_govardhan2.jpg" alt=""><b>20 min</b><em>Govardhan</em></button>
-<button type="button" class="pin" style="left:88.20%;top:45.21%;--i:3" aria-label="Banke Bihari Mandir, 20 min"><img src="img/p_banke.jpg" alt=""><b>20 min</b><em>Banke Bihari Mandir</em></button>
-<button type="button" class="pin dot" style="left:75.77%;top:50.37%;--i:4" aria-label="Chandrodaya Mandir, 15 min"><span></span><b>15 min</b><em>Chandrodaya Mandir</em></button>
-<button type="button" class="pin dot" style="left:82.42%;top:52.75%;--i:5" aria-label="Prem Mandir, 25 min"><span></span><b>25 min</b><em>Prem Mandir</em></button>
-<button type="button" class="pin dot" style="left:81.88%;top:83.34%;--i:6" aria-label="Shri Krishna Janmasthan, 30 min"><span></span><b>30 min</b><em>Shri Krishna Janmasthan</em></button>
-<div class="here" aria-hidden="true"></div>
-<div class="pcard"><img src="img/gate.jpg" alt="Entrance gate of Baikunth Puram Colony, artist's impression"><div>
-<h3>Baikunth Puram Colony</h3><p>Radhakund-Raal Road, near Hanumant Vihar. 1.5 km from NH-19.</p>
-<div class="row"><span><strong>₹9,500</strong><small>per sq. ft., pre-launch</small></span><a class="btn btn-gold" href="#visit">Book a visit</a></div></div></div>
-<div class="mapnote">Tap a pin to see the place. Drag sideways on a phone. Illustrative map.</div>
-</div></div>
-
-<ul class="times">
-<li><b>1 min</b>Maghere Wale Hanuman Ji</li><li><b>1.5 km</b>NH-19</li>
-<li><b>10 min</b>Char Dham Mandir</li><li><b>15 min</b>Radha Kund</li>
-<li><b>15 min</b>Chandrodaya Mandir</li><li><b>20 min</b>Banke Bihari Mandir</li>
-<li><b>20 min</b>Govardhan</li><li><b>25 min</b>Prem Mandir</li>
-<li><b>30 min</b>Shri Krishna Janmasthan</li><li><b>40 min</b>Barsana</li>
-<li><b>90 min</b>Jewar International Airport</li>
-</ul>
-<p class="note">Approximate travel times and distances, as shared by the developer. Pin pictures are representative images.</p>
-<a class="btn btn-line" href="https://maps.google.com/?q=27.557068,77.595779">Open the site in Google Maps</a>
+<div class="lr-hd"><div class="eyebrow">Location</div>
+<h2>Every darshan within <em>40 minutes of your gate</em></h2></div>
+<div class="lr" id="lr">
+<div class="lr-side">
+<div class="lr-cd" aria-live="polite"><img id="lr-im" src="img/loc_banke.jpg" alt=""><small>FROM THE COLONY GATE</small><b><span id="lr-t" style="display:inline;max-width:none;font:inherit;color:inherit">20</span><i>MIN</i></b><span id="lr-n">Banke Bihari Mandir</span></div>
+<ul class="lr-ls" id="lr-ls"></ul>
+<div class="lr-ch"><span><b>1.5 km</b> to NH-19</span><span><b>90 min</b> to Jewar International Airport</span></div>
+</div>
+<div class="lr-st" id="lr-st">
+<svg viewBox="0 0 760 620" aria-hidden="true"><g id="lr-rings"></g><ellipse class="lr-pu" cx="380" cy="310" rx="332" ry="259"/><ellipse class="lr-pu b" cx="380" cy="310" rx="332" ry="259"/><path class="lr-rd a" id="lr-ra"/><path class="lr-rd b" id="lr-rb"/><path class="lr-rd c" id="lr-rc"/></svg>
+<div class="lr-c"><img src="img/gate.jpg" alt="Baikunth Puram gate, artist's impression"></div><div class="lr-cl">Baikunth Puram</div>
+</div>
+</div>
+<p class="note" style="margin-top:18px">Illustrative diagram, not a map to scale. Approximate travel times and distances, as shared by the developer. Pictures are representative images.</p>
+<div class="lr-ft"><a class="btn btn-gold" href="#visit">Book a free site visit →</a><a class="btn btn-line" href="https://maps.google.com/?q=27.557068,77.595779" target="_blank" rel="noopener">Open the site in Google Maps</a></div>
 </div></section>
+<script>(function(){var st=document.getElementById('lr-st'),ls=document.getElementById('lr-ls'),box=document.getElementById('lr');if(!st||!ls)return;
+var NS='http://www.w3.org/2000/svg',CX=380,CY=310,K=.78,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function R(m){return 96+m*5.9;}
+// name, minutes, direction on the diagram (degrees), picture
+var D=[['Maghere Wale Hanuman Ji',1,300,'',1,'Hanuman Ji','nl'],['Char Dham Mandir',10,244,'',-1],['Radha Kund',15,192,'loc_radhakund',1],['Chandrodaya Mandir',15,8,'',1],['Banke Bihari Mandir',20,-38,'loc_banke',-1],['Govardhan',20,135,'loc_govardhan',-1],['Prem Mandir',25,28,'',1],['Shri Krishna Janmasthan',30,58,'',1],['Barsana',40,205,'loc_barsana',1]];
+var rg=document.getElementById('lr-rings');
+[10,20,30,40].forEach(function(m){var e=document.createElementNS(NS,'ellipse');e.setAttribute('class','lr-rg');e.setAttribute('cx',CX);e.setAttribute('cy',CY);e.setAttribute('rx',R(m));e.setAttribute('ry',R(m)*K);rg.appendChild(e);
+ var y=CY-R(m)*K,b=document.createElementNS(NS,'rect');b.setAttribute('class','lr-rb');b.setAttribute('x',CX-30);b.setAttribute('y',y-8);b.setAttribute('width',60);b.setAttribute('height',16);rg.appendChild(b);
+ var t=document.createElementNS(NS,'text');t.setAttribute('class','lr-rl');t.setAttribute('x',CX);t.setAttribute('y',y+4);t.textContent=m+' MIN';rg.appendChild(t);});
+var pins=[],rows=[],cur=-1,ra=document.getElementById('lr-ra'),rb=document.getElementById('lr-rb'),rc=document.getElementById('lr-rc'),im=document.getElementById('lr-im'),tt=document.getElementById('lr-t'),nn=document.getElementById('lr-n'),touched=false;
+D.forEach(function(d,i){var r=Math.max(118,R(d[1])),a=d[2]*Math.PI/180,x=CX+r*Math.cos(a),y=CY+r*K*Math.sin(a);d.x=x;d.y=y;
+ var p=document.createElement('button');p.type='button';p.className='lr-p'+(d[3]?'':' sm')+(d[6]?' nl':'');p.style.left=(x/7.6)+'%';p.style.top=(y/6.2)+'%';p.style.transitionDelay=(i*70)+'ms';p.setAttribute('aria-label',d[0]+', '+d[1]+' minutes');
+ p.innerHTML=(d[3]?'<img src="img/'+d[3]+'.jpg" alt="" loading="lazy">':'<u></u>')+'<b>'+d[1]+' min</b><span>'+(d[5]||d[0])+'</span>';
+ p.addEventListener('click',function(){touched=true;sel(i)});st.appendChild(p);pins.push(p);
+ var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+d[1]+'<i>min</i></b><span>'+d[0]+'</span><u>→</u>';b.addEventListener('click',function(){touched=true;sel(i)});li.appendChild(b);ls.appendChild(li);rows.push(b);});
+function sel(i){if(i===cur)return;cur=i;var d=D[i];
+ pins.forEach(function(p,k){p.classList.toggle('on',k===i);p.style.transitionDelay='0ms'});rows.forEach(function(b,k){b.classList.toggle('on',k===i)});
+ var dx=d.x-CX,dy=d.y-CY,L=Math.sqrt(dx*dx+dy*dy),nx=-dy/L,ny=dx/L,s=d[4]*L*.2,sx=CX+dx/L*46,sy=CY+dy/L*46,ex=d.x-dx/L*(d[3]?34:14),ey=d.y-dy/L*(d[3]?34:14),
+ path='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+((sx+ex)/2+nx*s).toFixed(1)+' '+((sy+ey)/2+ny*s).toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
+ [ra,rb,rc].forEach(function(e){e.setAttribute('d',path)});
+ var len=rb.getTotalLength();[ra,rb].forEach(function(e){e.style.transition='none';e.style.strokeDasharray=len;e.style.strokeDashoffset=rm?0:len;});rc.style.transition='none';rc.style.opacity=rm?1:0;
+ if(!rm){void rb.getBoundingClientRect();[ra,rb].forEach(function(e){e.style.transition='stroke-dashoffset .8s ease-out';e.style.strokeDashoffset=0;});rc.style.transition='opacity .4s ease .7s';rc.style.opacity=1;}
+ tt.textContent=d[1];nn.textContent=d[0];if(d[3]){im.src='img/'+d[3]+'.jpg';im.hidden=false;}else im.hidden=true;}
+sel(4);
+if('IntersectionObserver' in window&&!rm){var seen=false;
+ if(st.getBoundingClientRect().top>innerHeight*.9)box.classList.add('lrpre');
+ new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)box.classList.remove('lrpre');},{threshold:.25}).observe(st);
+ var order=[4,2,8,6,5,3,7,1,0],k=0;setInterval(function(){if(touched||!seen||document.hidden)return;k=(k+1)%order.length;sel(order[k]);},3200);}
+})();</script>
 
 <style>
 .high{background:var(--deep);color:#EDE7D3;padding:76px 0 56px;overflow:hidden;position:relative}
