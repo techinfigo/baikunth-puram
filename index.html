@@ -107,6 +107,13 @@ label{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;color:var
 input,select{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card .btn{width:100%;margin-top:16px;font-size:16px;padding:15px}
+.card{padding:16px 18px 15px;border-radius:18px;border-top-width:4px;max-width:440px}
+.card h2{font-size:23px;margin-bottom:2px}.hero .card p{font-size:12.5px;margin:0 0 4px}
+.card label{font-size:11px;margin:8px 0 4px}
+.card input,.card .dd-b{padding:8px 11px;border-radius:10px}
+.card .btn{margin-top:12px;font-size:15px;padding:12px}
+.card .err{min-height:0;margin-top:4px}
+@media(min-width:721px){.card input,.card .dd-b{font-size:14.5px}.card .dd-m li{padding:9px 11px;font-size:14px}}
 .err{color:#B3261E;font-size:13px;font-weight:600;margin-top:6px;min-height:16px}
 .note{font-size:12px;color:#6B756F;margin-top:10px}
 #sent{display:none;text-align:center}#sent h2{margin-bottom:8px}#sent .btn{margin-top:14px}
@@ -127,8 +134,8 @@ input,select{width:100%;font:500 16px var(--body);color:var(--ink);background:va
 <form id="lead" novalidate>
 <h2>Book a free site visit</h2>
 <p>Fill four details. We confirm your visit on WhatsApp.</p>
-<label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Full name">
-<label for="f-phone">Mobile number</label><input id="f-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number" maxlength="14">
+<div class="frow"><div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Full name"></div>
+<div><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10 digit number" maxlength="14"></div></div>
 <div class="frow"><div><label for="f-type">I am interested in</label><select id="f-type" name="type"><option>2 BHK villa</option><option>Residential plot</option><option>Both, please guide me</option></select></div>
 <div><label for="f-when">I plan to buy</label><select id="f-when" name="when"><option>Within 1 month</option><option>In 2 to 3 months</option><option>In 6 months or later</option><option>Just exploring</option></select></div></div>
 <div class="err" id="f-err" role="alert"></div>
