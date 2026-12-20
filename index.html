@@ -396,7 +396,7 @@ window.__t3sel=function(nm){list.forEach(function(o){if(o.nm===nm)sel(o)})};
 var H=['A 2 BHK villa that is yours <em>from the gate to the roof</em>','A plot of your own, <em>built the way you want</em>'];
 function go(i,f){for(var k=0;k<2;k++){var on=k===i;t[k].setAttribute('aria-selected',on?'true':'false');t[k].tabIndex=on?0:-1;p[k].hidden=!on;p[k].classList.remove('vo-in');}void p[i].offsetWidth;p[i].classList.add('vo-in');h.innerHTML=H[i];var e=document.getElementById('vo-e');if(e)e.textContent=i?'Residential plots':'Shri Ji Cottages';if(f)t[i].focus();}
 t.forEach(function(b,i){b.addEventListener('click',function(){go(i)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(1-i,true);}});});
-document.querySelectorAll('.offers a[data-type]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-type');if(s)s.value=a.getAttribute('data-type');});});})();</script>
+document.querySelectorAll('.offers a[data-type]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f-type');if(s){s.value=a.getAttribute('data-type');s.dispatchEvent(new Event('change',{bubbles:true}));}});});})();</script>
 
 <style>
 .why{background:#FBF8EE;position:relative;overflow:hidden;padding:76px 0 60px}
@@ -915,6 +915,54 @@ document.querySelectorAll('.pin').forEach(function(p){p.addEventListener('click'
     setInterval(function(){rot.classList.add('swap');setTimeout(function(){k=(k+1)%list.length;inn.textContent=list[k][0]+' ';var em=document.createElement('em');em.textContent=list[k][1];em.style.animation='none';em.style.backgroundSize='100% 3px';inn.appendChild(em);rot.classList.remove('swap');},470);},3600);}
 })();
 </script>
+<style>
+.dd{position:relative}
+.dd select{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
+.dd-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 16px var(--body);color:var(--ink);background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px 11px 13px;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s}
+.dd-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-b svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--goldd);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.dd-b:hover{border-color:var(--gold)}
+.dd-b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dd.open .dd-b{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(201,162,75,.22)}
+.dd.open .dd-b svg{transform:rotate(180deg)}
+.dd-m{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;list-style:none;margin:0;padding:6px;background:#fff;border:1.5px solid var(--gold);border-radius:16px;box-shadow:0 22px 44px rgba(10,42,32,.28);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s .22s}
+.dd.up .dd-m{top:auto;bottom:calc(100% + 8px);transform-origin:bottom center;transform:translateY(8px) scale(.98)}
+.dd.open .dd-m{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dd-m li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:11px;font:600 15px var(--body);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.dd-m li+li{margin-top:2px}
+.dd-m li::after{content:"";width:16px;height:9px;flex:none;border-left:2.4px solid transparent;border-bottom:2.4px solid transparent;transform:rotate(-45deg) translateY(-2px)}
+.dd-m li.act{background:#F3EEDC;color:var(--green)}
+.dd-m li[aria-selected="true"]{background:var(--green);color:#FBF8EE}
+.dd-m li[aria-selected="true"]::after{border-color:#F0D98C}
+@media(prefers-reduced-motion:reduce){.dd-m,.dd-b svg{transition:none}}
+</style>
+<script>(function(){var sels=document.querySelectorAll('#lead select');if(!sels.length)return;var openDd=null;
+function close(d){if(!d)return;d.classList.remove('open');d.querySelector('.dd-b').setAttribute('aria-expanded','false');if(openDd===d)openDd=null;}
+Array.prototype.forEach.call(sels,function(s){
+ var d=document.createElement('div');d.className='dd';s.parentNode.insertBefore(d,s);d.appendChild(s);s.tabIndex=-1;s.setAttribute('aria-hidden','true');
+ var b=document.createElement('button');b.type='button';b.className='dd-b';b.id=s.id+'-b';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+ var m=document.createElement('ul');m.className='dd-m';m.setAttribute('role','listbox');m.id=s.id+'-m';b.setAttribute('aria-controls',m.id);
+ var lab=document.querySelector('label[for="'+s.id+'"]');if(lab){lab.htmlFor=b.id;if(!lab.id)lab.id=s.id+'-l';m.setAttribute('aria-labelledby',lab.id);}
+ var items=[],act=0;
+ Array.prototype.forEach.call(s.options,function(o,i){var li=document.createElement('li');li.setAttribute('role','option');li.id=s.id+'-o'+i;li.textContent=o.text;
+  li.addEventListener('click',function(){pick(i,true);});li.addEventListener('mousemove',function(){mark(i);});m.appendChild(li);items.push(li);});
+ d.appendChild(b);d.appendChild(m);
+ function sync(){var i=Math.max(0,s.selectedIndex);b.firstChild.textContent=s.options[i].text;items.forEach(function(li,k){li.setAttribute('aria-selected',k===i?'true':'false');});act=i;}
+ function mark(i){act=i;items.forEach(function(li,k){li.classList.toggle('act',k===i);});b.setAttribute('aria-activedescendant',items[i].id);}
+ function pick(i,cl){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));sync();if(cl){close(d);b.focus();}}
+ function open(){if(openDd&&openDd!==d)close(openDd);var hero=d.closest('.hero'),r=b.getBoundingClientRect(),need=items.length*46+24,lim=hero?hero.getBoundingClientRect().bottom:innerHeight;
+  d.classList.toggle('up',r.bottom+need>Math.min(lim,innerHeight)&&r.top>need);d.classList.add('open');b.setAttribute('aria-expanded','true');openDd=d;mark(Math.max(0,s.selectedIndex));}
+ b.addEventListener('click',function(){d.classList.contains('open')?close(d):open();});
+ b.addEventListener('keydown',function(e){var o=d.classList.contains('open'),k=e.key;
+  if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(!o){open();return;}mark((act+(k==='ArrowDown'?1:items.length-1))%items.length);}
+  else if(k==='Enter'||k===' '){if(o){e.preventDefault();pick(act,true);}}
+  else if(k==='Escape'){if(o){e.preventDefault();close(d);}}
+  else if(k==='Tab'){close(d);}});
+ s.addEventListener('change',sync);if(s.form)s.form.addEventListener('reset',function(){setTimeout(sync,0);});
+ sync();setTimeout(sync,600);});
+document.addEventListener('click',function(e){if(openDd&&!openDd.contains(e.target))close(openDd);});
+})();</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
