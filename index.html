@@ -571,9 +571,8 @@ s.querySelectorAll('u[data-n]').forEach(function(u){var to=+u.getAttribute('data
 <h2>Every darshan within <em>40 minutes of your gate</em></h2></div>
 <div class="lr" id="lr">
 <div class="lr-side">
-<div class="lr-cd" aria-live="polite"><img id="lr-im" src="img/loc_banke.jpg" alt=""><small>FROM THE COLONY GATE</small><b><span id="lr-t" style="display:inline;max-width:none;font:inherit;color:inherit">20</span><i>MIN</i></b><span id="lr-n">Banke Bihari Mandir</span></div>
+<div class="lr-cd" aria-live="polite"><img id="lr-im" src="img/loc_banke.jpg" alt=""><small>FROM THE COLONY GATE</small><b><span id="lr-t" style="display:inline;max-width:none;font:inherit;color:inherit">20</span><i id="lr-u">MIN</i></b><span id="lr-n">Banke Bihari Mandir</span></div>
 <ul class="lr-ls" id="lr-ls"></ul>
-<div class="lr-ch"><span><b>1 min</b> Maghere Wale Hanuman Ji</span><span><b>10 min</b> Char Dham Mandir</span><span><b>1.5 km</b> to NH-19</span><span><b>90 min</b> Jewar International Airport</span></div>
 </div>
 <div class="lr-mw"><div class="lr-msg" id="lr-msg">Loading the map…</div><div id="lr-map" role="application" aria-label="Map of Baikunth Puram Colony and nearby holy places"></div><button type="button" class="lr-all" id="lr-all" hidden>Show all places</button></div>
 </div>
@@ -586,16 +585,20 @@ E=[[27.55749,77.59564],[27.55876,77.61062],[27.55878,77.61578],[27.5578,77.62048
 EV=E.concat([[27.56081,77.62761],[27.56266,77.63228],[27.5639,77.63776]]),
 W=[[27.55749,77.59564],[27.55668,77.588],[27.5551,77.58283],[27.55492,77.57673],[27.55619,77.56861],[27.55578,77.56355],[27.55481,77.56104],[27.55482,77.55545],[27.55111,77.54863],[27.54509,77.53988],[27.54212,77.53347],[27.5303,77.51941],[27.52463,77.50664],[27.52042,77.50164],[27.51862,77.49789],[27.5178,77.49345],[27.52069,77.48837]],
 // name, minutes (as shared by the developer), position, picture, road route from the colony (OpenStreetMap)
-D=[['Radha Kund',15,[27.52519,77.49135],'loc_radhakund',W.concat([[27.52351,77.49094],[27.5257,77.49088],[27.52531,77.4917]])],
+D=[['Maghere Wale Hanuman Ji',1,[27.5585,77.5935],'loc_hanuman',[[27.557489,77.595642]]],
+['NH-19',1.5,[27.56159,77.62595],'loc_nh19',E,'km'],
+['Char Dham Mandir',10,[27.566,77.637],'loc_chardham',EV],
+['Radha Kund',15,[27.52519,77.49135],'loc_radhakund',W.concat([[27.52351,77.49094],[27.5257,77.49088],[27.52531,77.4917]])],
 ['Chandrodaya Mandir',15,[27.57257,77.6439],'loc_chandrodaya',EV.concat([[27.56698,77.64518],[27.56728,77.64656],[27.56807,77.64636],[27.56878,77.64519],[27.56965,77.64488],[27.57031,77.6437],[27.57253,77.64507],[27.57337,77.64499],[27.57343,77.64396]])],
 ['Banke Bihari Mandir',20,[27.57978,77.69058],'loc_banke',EV.concat([[27.56712,77.64562],[27.56957,77.65873],[27.56988,77.66507],[27.57066,77.6675],[27.57155,77.67625],[27.57554,77.67521],[27.577,77.67561],[27.57693,77.68136],[27.57813,77.68406],[27.58104,77.68802],[27.57994,77.69067]])],
 ['Govardhan',20,[27.49735,77.46119],'loc_govardhan',W.concat([[27.51186,77.47921],[27.50814,77.47675],[27.50509,77.47193],[27.49849,77.46617],[27.49714,77.46568],[27.49782,77.46398],[27.49736,77.46117]])],
 ['Prem Mandir',25,[27.57209,77.67204],'loc_prem',EV.concat([[27.56712,77.64562],[27.56867,77.65549],[27.5698,77.66034],[27.56988,77.66507],[27.57066,77.6675],[27.57114,77.67384],[27.57293,77.67347],[27.57191,77.67303]])],
 ['Shri Krishna Janmasthan',30,[27.50476,77.6697],'loc_janmasthan',E.concat([[27.5583,77.63057],[27.5437,77.64357],[27.53519,77.65434],[27.53025,77.6593],[27.5279,77.65974],[27.51099,77.65357],[27.50877,77.65345],[27.50857,77.65586],[27.50574,77.66597],[27.50442,77.66824],[27.50357,77.66805],[27.50347,77.66974],[27.50396,77.66964]])],
-['Barsana',40,[27.64814,77.37647],'loc_barsana',W.concat([[27.51942,77.48705],[27.52287,77.48332],[27.52369,77.47565],[27.5219,77.46386],[27.51345,77.45865],[27.51848,77.45768],[27.52433,77.45337],[27.53308,77.44451],[27.54162,77.43983],[27.55918,77.42395],[27.56686,77.41978],[27.57636,77.41878],[27.58609,77.41145],[27.59649,77.41076],[27.61456,77.40165],[27.64606,77.38122],[27.64776,77.37652]])]];
-var rows=[],cur=2,im=document.getElementById('lr-im'),tt=document.getElementById('lr-t'),nn=document.getElementById('lr-n'),map=null,L_=null,mk=[],rt=[];
-D.forEach(function(d,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+d[1]+'<i>min</i></b><span>'+d[0]+'</span><u>→</u>';b.addEventListener('click',function(){sel(i,true);if(innerWidth<=940&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});li.appendChild(b);ls.appendChild(li);rows.push(b);});
-function card(i){var d=D[i];rows.forEach(function(b,k){b.classList.toggle('on',k===i)});tt.textContent=d[1];nn.textContent=d[0];if(d[3]){im.src='img/'+d[3]+'.jpg';im.hidden=false;}else im.hidden=true;}
+['Barsana',40,[27.64814,77.37647],'loc_barsana',W.concat([[27.51942,77.48705],[27.52287,77.48332],[27.52369,77.47565],[27.5219,77.46386],[27.51345,77.45865],[27.51848,77.45768],[27.52433,77.45337],[27.53308,77.44451],[27.54162,77.43983],[27.55918,77.42395],[27.56686,77.41978],[27.57636,77.41878],[27.58609,77.41145],[27.59649,77.41076],[27.61456,77.40165],[27.64606,77.38122],[27.64776,77.37652]])],
+['Jewar International Airport',90,[28.175506,77.609993],'',E.concat([[27.630664,77.572241],[27.665402,77.534586],[27.71928,77.503327],[27.748162,77.575862],[27.768845,77.599024],[27.846406,77.650139],[27.880631,77.664992],[27.957941,77.61321],[27.988589,77.608466],[28.017357,77.59416],[28.04006,77.592618],[28.076548,77.570255],[28.122078,77.575741],[28.172511,77.565293],[28.177813,77.57883],[28.16952,77.605454]]),'min',1]];
+var rows=[],cur=5,im=document.getElementById('lr-im'),tt=document.getElementById('lr-t'),nn=document.getElementById('lr-n'),map=null,L_=null,mk=[],rt=[];
+D.forEach(function(d,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b>'+d[1]+'<i>'+(d[5]||'min')+'</i></b><span>'+d[0]+'</span><u>→</u>';b.addEventListener('click',function(){sel(i,true);if(innerWidth<=940&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});li.appendChild(b);ls.appendChild(li);rows.push(b);});
+function card(i){var d=D[i];rows.forEach(function(b,k){b.classList.toggle('on',k===i)});tt.textContent=d[1];var uu=document.getElementById('lr-u');if(uu)uu.textContent=(d[5]||'min').toUpperCase();nn.textContent=d[0];if(d[3]){im.src='img/'+d[3]+'.jpg';im.hidden=false;}else im.hidden=true;}
 function road(i){rt.forEach(function(l){map.removeLayer(l)});rt=[];var g=D[i][4].concat([D[i][2]]);
  var a=L_.polyline(g,{color:'#FBF8EE',weight:11,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(map),
  b=L_.polyline(g,{color:'#1F5B43',weight:6.5,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(map),
@@ -606,14 +609,14 @@ function sel(i,zoom,inst){cur=i;card(i);if(!map)return;mw.classList.toggle('sel'
  var bd=L_.latLngBounds(D[i][4].concat([D[i][2],HOME]));
  if(zoom){allB.hidden=false;var sm=innerWidth<=940,big=innerWidth>940,o={paddingTopLeft:sm?[56,200]:big?[padL(),130]:[70,70],paddingBottomRight:sm?[96,120]:[110,90],maxZoom:14};if(rm||inst)map.fitBounds(bd,o);else map.flyToBounds(bd,Object.assign({duration:.9},o));setTimeout(function(){road(i)},(rm||inst)?60:950);}else road(i);}
 function padL(){var sd=document.querySelector('.lr-side');return sd?Math.round(sd.getBoundingClientRect().right-mw.getBoundingClientRect().left+130):450;}
-function all(a){var bd=L_.latLngBounds(D.map(function(d){return d[2]}).concat([HOME]));var sm=innerWidth<=940,big=innerWidth>940,o={paddingTopLeft:big?[padL(),120]:[56,170],paddingBottomRight:sm?[76,110]:[90,70]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;mw.classList.remove('sel');}
+function all(a){var bd=L_.latLngBounds(D.filter(function(d){return !d[6]}).map(function(d){return d[2]}).concat([HOME]));var sm=innerWidth<=940,big=innerWidth>940,o={paddingTopLeft:big?[padL(),120]:[56,170],paddingBottomRight:sm?[76,110]:[90,70]};if(a&&!rm)map.flyToBounds(bd,Object.assign({duration:.9},o));else map.fitBounds(bd,o);allB.hidden=true;mw.classList.remove('sel');}
 function init(){L_=window.L;if(!L_||map)return;msg.style.display='none';var touch=L_.Browser.mobile;
  map=L_.map(mw,{scrollWheelZoom:false,dragging:!touch,tap:false,zoomControl:false,attributionControl:true,zoomSnap:.25,minZoom:9,maxZoom:16});map.attributionControl.setPrefix(false);L_.control.zoom({position:'bottomright'}).addTo(map);
  var tl=L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
  tl.on('tileerror',function(){msg.style.display='flex';msg.textContent='The map could not load here. Use the Google Maps button below to see the location.';});
  all(false);
- D.forEach(function(d,i){var h='<div class="lr-p'+(d[3]?'':' sm')+'">'+'<i class="pn">'+(d[3]?'<img src="img/'+d[3]+'.jpg" alt="">':'')+'</i><b>'+d[1]+' min</b><span>'+d[0]+'</span></div>';
-  var m=L_.marker(d[2],{icon:L_.divIcon({className:'lr-mk',html:h,iconSize:[0,0]}),keyboard:false,title:d[0]+', '+d[1]+' min'}).addTo(map);m.on('click',function(){sel(i,true)});mk.push(m);});
+ D.forEach(function(d,i){var h='<div class="lr-p'+(d[3]?'':' sm')+'">'+'<i class="pn">'+(d[3]?'<img src="img/'+d[3]+'.jpg" alt="">':'')+'</i><b>'+d[1]+' '+(d[5]||'min')+'</b><span>'+d[0]+'</span></div>';
+  var m=L_.marker(d[2],{icon:L_.divIcon({className:'lr-mk',html:h,iconSize:[0,0]}),keyboard:false,title:d[0]+', '+d[1]+' '+(d[5]||'min')}).addTo(map);m.on('click',function(){sel(i,true)});mk.push(m);});
  L_.marker(HOME,{icon:L_.divIcon({className:'lr-mk',html:'<div class="lr-home"><i><img src="img/gate.jpg" alt=""></i><b>Baikunth Puram</b></div>',iconSize:[0,0]}),interactive:false,zIndexOffset:1000}).addTo(map);
  allB.addEventListener('click',function(){all(true)});if(innerWidth<=940)sel(cur,true,true);else sel(cur,false);
  map.on('click',function(){if(touch&&!map.dragging.enabled()){map.dragging.enable();}});}
