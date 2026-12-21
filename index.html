@@ -132,6 +132,7 @@ input,select{width:100%;font:500 16px var(--body);color:var(--ink);background:va
 <section class="hero">
 <div class="vid">
 <video id="hv" src="img/colony.mp4" poster="img/gate.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Short film of Baikunth Puram Colony"></video>
+<audio id="bgm" src="audio/flute.mp3" loop preload="none"></audio>
 <button class="snd" id="snd" type="button" title="Play with sound" aria-label="Play with sound"><i></i><span>Play with sound</span></button>
 <ul class="vt"><li><b>20 min</b>Banke Bihari Ji</li><li><b>15 min</b>Radha Kund</li><li><b>1.5 km</b>NH-19</li></ul>
 </div>
@@ -907,17 +908,17 @@ function on(){upd();}addEventListener('scroll',on,{passive:true});addEventListen
 <script>
 (function(){var m=document.getElementById('map');if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=m.scrollWidth*0.55-m.clientWidth/2;})();
 (function(){var tp=document.getElementById('top');function f(){tp.classList.toggle('scrolled',window.scrollY>140);}addEventListener('scroll',f,{passive:true});f();var br=tp.querySelector('a[href="#top"]');if(br)br.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});})();
-(function(){var v=document.getElementById('hv'),b=document.getElementById('snd');if(!v||!b)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still){v.removeAttribute('autoplay');v.pause();}
- var sp=b.querySelector('span'),userOff=false,hint=null,inView=true,wasOn=false;
+(function(){var v=document.getElementById('hv'),b=document.getElementById('snd'),a=document.getElementById('bgm');if(!v||!b||!a)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still){v.removeAttribute('autoplay');v.pause();}
+ var sp=b.querySelector('span'),userOff=false,hint=null,inView=true,wasOn=false,VOL=.6,tm=null;v.muted=true;a.volume=0;
  function ui(on){b.classList.toggle('on',on);var t=on?'Mute':'Play with sound';sp.textContent=t;b.title=t;b.setAttribute('aria-label',t);if(on&&hint){hint.remove();hint=null;}}
- function quiet(){v.muted=true;ui(false);var q=v.play();if(q&&q.catch)q.catch(function(){});}
- function sound(on){if(!on){v.muted=true;ui(false);return;}v.muted=false;ui(true);var p=v.play();if(p&&p.catch)p.catch(quiet);}
+ function fade(to,done){clearInterval(tm);tm=setInterval(function(){var d=to-a.volume;if(Math.abs(d)<.04){a.volume=to;clearInterval(tm);if(done)done();}else a.volume=Math.max(0,Math.min(1,a.volume+(d>0?.04:-.04)));},40);}
+ function sound(on){if(!on){ui(false);fade(0,function(){a.pause();});return;}var p=a.play();ui(true);fade(VOL);if(p&&p.catch)p.catch(function(){clearInterval(tm);a.volume=0;ui(false);});}
  b.addEventListener('click',function(e){e.stopPropagation();var on=!b.classList.contains('on');userOff=!on;drop();sound(on);});
  function first(e){if(e.target&&e.target.closest&&e.target.closest('#snd'))return;drop();if(!userOff&&inView)sound(true);else if(!userOff)wasOn=true;}
  function drop(){removeEventListener('click',first,true);removeEventListener('keydown',first,true);if(hint){hint.remove();hint=null;}}
- function arm(){hint=document.createElement('div');hint.className='snd-h';hint.textContent='Tap anywhere for sound';v.parentNode.appendChild(hint);addEventListener('click',first,true);addEventListener('keydown',first,true);}
- if(!still){v.muted=false;var p=v.play();if(p&&p.then)p.then(function(){if(!v.muted)ui(true);}).catch(function(){quiet();arm();});else{quiet();arm();}}
- if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(!inView){if(b.classList.contains('on')){wasOn=true;v.muted=true;ui(false);}}else if(wasOn&&!userOff){wasOn=false;sound(true);}},{threshold:.3}).observe(v.parentNode);
+ function arm(){hint=document.createElement('div');hint.className='snd-h';hint.textContent='Tap anywhere for music';v.parentNode.appendChild(hint);addEventListener('click',first,true);addEventListener('keydown',first,true);}
+ if(!still){var q=v.play();if(q&&q.catch)q.catch(function(){});var p=a.play();if(p&&p.then)p.then(function(){ui(true);fade(VOL);}).catch(function(){arm();});else arm();}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(!inView){if(b.classList.contains('on')){wasOn=true;sound(false);}}else if(wasOn&&!userOff){wasOn=false;sound(true);}},{threshold:.3}).observe(v.parentNode);
 })();
 document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.faq details[open]').forEach(function(o){if(o!==d)o.open=false;});});});
 document.querySelectorAll('.pin').forEach(function(p){p.addEventListener('click',function(){var on=p.classList.contains('on');document.querySelectorAll('.pin.on').forEach(function(q){q.classList.remove('on');});if(!on)p.classList.add('on');});});
