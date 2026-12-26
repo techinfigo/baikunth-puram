@@ -1007,28 +1007,25 @@ document.addEventListener('click',function(e){if(openDd&&!openDd.contains(e.targ
 
 <!-- Investors Meet pop-up: shows until 27 Dec 2026, 6 PM IST, then stops by itself -->
 <style>
-.imeet{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,26,19,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}
+.imeet{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:62px 16px 16px;background:rgba(8,26,19,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}
 .imeet.on{display:flex}
 .imeet.in{opacity:1}
-.imeet .box{position:relative;display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:var(--deep);border:1px solid var(--gold);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden;transform:translateY(14px) scale(.97);transition:transform .35s ease}
+.imeet .box{position:relative;line-height:0;transform:translateY(14px) scale(.97);transition:transform .35s ease}
 .imeet.in .box{transform:none}
-.imeet img{display:block;width:auto;height:auto;max-width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 118px);max-height:calc(100dvh - 118px);min-height:0}
-.imeet .acts{display:flex;gap:10px;padding:12px}
-.imeet .acts a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;font-family:var(--body);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.imeet .w{background:var(--wa);color:#fff}
-.imeet .c{background:var(--gold);color:var(--deep)}
-.imeet .x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(15,46,34,.9);color:#F0D98C;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
-@media (max-width:420px){.imeet .acts a{font-size:13px}}
+.imeet img{display:block;width:auto;height:auto;max-width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.imeet .hit{position:absolute;top:88%;height:9.6%;width:42.13%;border-radius:999px}
+.imeet .hit.w{left:6.85%}
+.imeet .hit.c{left:51.02%}
+.imeet .hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.imeet .x{position:absolute;right:0;top:-48px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(15,46,34,.9);color:#F0D98C;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.imeet,.imeet .box{transition:none}}
 </style>
 <div class="imeet" id="imeet" role="dialog" aria-modal="true" aria-label="Grand Event invitation, 27 December 2026">
 <div class="box">
 <button class="x" type="button" id="imeetX" aria-label="Close">&times;</button>
-<img src="img/investors_meet.jpg" width="864" height="1080" alt="Grand Event invitation for Baikunth Puram Colony: Sunday 27 December 2026, 11 AM to 6 PM, Hotel PL Palace, Sanjay Place, Agra. RSVP Samiksha 89589 04800">
-<div class="acts">
-<a class="w" target="_blank" rel="noopener" href="https://wa.me/918958904800?text=Namaste%2C%20I%20want%20to%20attend%20the%20Baikunth%20Puram%20Grand%20Event%20on%2027%20December.">Reserve on WhatsApp</a>
-<a class="c" href="tel:+918958904800">Call 89589 04800</a>
-</div>
+<img src="img/investors_meet.jpg" width="864" height="1152" alt="Grand Event invitation for Baikunth Puram Colony: Sunday 27 December 2026, 11 AM to 6 PM, Hotel PL Palace, Sanjay Place, Agra. RSVP Samiksha 89589 04800">
+<a class="hit w" target="_blank" rel="noopener" aria-label="Reserve on WhatsApp" href="https://wa.me/918958904800?text=Namaste%2C%20I%20want%20to%20attend%20the%20Baikunth%20Puram%20Grand%20Event%20on%2027%20December."></a>
+<a class="hit c" aria-label="Call 89589 04800" href="tel:+918958904800"></a>
 </div>
 </div>
 <script>
